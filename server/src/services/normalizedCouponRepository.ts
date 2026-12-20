@@ -171,8 +171,18 @@ const mapRowToCoupon = (row: any): NormalizedFeedCoupon => ({
   views: row.views ?? 0,
   verifiedCount: row.verifiedCount ?? 0,
   lastVerifiedAt: row.lastVerifiedAt ?? null,
-  verified: Boolean(row.verified)
+  verified: Boolean(row.verified),
+  category: row.category ?? '',
+  discountText: row.discountText ?? '',
+  terms: row.terms ?? '',
+  isOnline: row.isOnline === undefined ? true : Boolean(row.isOnline),
+  isInStore: Boolean(row.isInStore)
 });
+
+// Coupons the public can see: active (or community-confirmed), not expired, and either
+// approved by an admin (verified = 1) or scored as trustworthy by the feed scorer.
+const VISIBLE_STATUS_SQL = "status IN ('active', 'community_verified')";
+const TRUSTED_SQL = '(verified = 1 OR confidenceScore >= $minConfidence)';
 
 const baseCursorDefinitions: Record<
   'hot' | 'new' | 'expiring' | 'verified',
@@ -354,27 +364,53 @@ export const incrementDealCopy = (id: string) => bumpMetric(id, 'copyCount');
 export const incrementDealSave = (id: string) => bumpMetric(id, 'saveCount');
 export const incrementDealView = (id: string) => bumpMetric(id, 'views');
 
-export const reportDeal = async (id: string) => {
+/** Records one piece of feedback per device. Returns false when this device already sent it. */
+const recordFeedbackOnce = async (db: DatabaseClient, id: string, deviceId: string, kind: 'report' | 'verify') => {
+  const result = await db.run(
+    'INSERT OR IGNORE INTO deal_feedback (dealId, deviceId, kind, createdAt) VALUES (?, ?, ?, ?)',
+    id,
+    deviceId,
+    kind,
+    new Date().toISOString()
+  );
+  return (result.changes ?? 0) > 0;
+};
+
+export class CouponNotFoundError extends Error {}
+
+export const reportDeal = async (id: string, deviceId: string) => {
   const db = await getDb();
-  await db.run('UPDATE normalized_coupons SET reportCount = reportCount + 1 WHERE id = ?', id);
-  const row = await db.get<any>('SELECT * FROM normalized_coupons WHERE id = ?', id);
-  if (!row) {
-    throw new Error('Coupon not found');
+  const existing = await db.get<any>('SELECT id FROM normalized_coupons WHERE id = ?', id);
+  if (!existing) {
+    throw new CouponNotFoundError('Coupon not found');
   }
+  if (await recordFeedbackOnce(db, id, deviceId, 'report')) {
+    await db.run('UPDATE normalized_coupons SET reportCount = reportCount + 1 WHERE id = ?', id);
+  }
+  const row = await db.get<any>('SELECT * FROM normalized_coupons WHERE id = ?', id);
+  // Three different devices saying a code failed pulls it from the feed until an admin looks at it.
   if ((row.reportCount ?? 0) >= 3 && row.status !== 'reported') {
     await db.run("UPDATE normalized_coupons SET status = 'reported' WHERE id = ?", id);
   }
   return recomputeDealScores(db, row);
 };
 
-export const verifyDeal = async (id: string) => {
+export const verifyDeal = async (id: string, deviceId: string) => {
   const db = await getDb();
-  await db.run('UPDATE normalized_coupons SET verifiedCount = verifiedCount + 1, verified = 1 WHERE id = ?', id);
-  const row = await db.get<any>('SELECT * FROM normalized_coupons WHERE id = ?', id);
-  if (!row) {
-    throw new Error('Coupon not found');
+  const existing = await db.get<any>('SELECT id FROM normalized_coupons WHERE id = ?', id);
+  if (!existing) {
+    throw new CouponNotFoundError('Coupon not found');
   }
-  if ((row.verifiedCount ?? 0) >= 2 && row.status !== 'community_verified') {
+  // Public "it worked" taps only raise the count. The verified flag is reserved for admin approval.
+  if (await recordFeedbackOnce(db, id, deviceId, 'verify')) {
+    await db.run(
+      'UPDATE normalized_coupons SET verifiedCount = verifiedCount + 1, lastVerifiedAt = ? WHERE id = ?',
+      new Date().toISOString(),
+      id
+    );
+  }
+  const row = await db.get<any>('SELECT * FROM normalized_coupons WHERE id = ?', id);
+  if ((row.verifiedCount ?? 0) >= 2 && row.status === 'active') {
     await db.run("UPDATE normalized_coupons SET status = 'community_verified' WHERE id = ?", id);
   }
   return recomputeDealScores(db, row);
@@ -428,11 +464,11 @@ export const fetchNormalizedCoupons = async (options: FetchNormalizedCouponsOpti
   );
   const config = getCursorConfig(sort, priorityStoreIds);
   const onlyKnownStores = options.onlyKnownStores ?? true;
-  const where: string[] = ["status = 'active'", 'confidenceScore >= 70'];
+  const where: string[] = [VISIBLE_STATUS_SQL, TRUSTED_SQL];
+  const params: Record<string, unknown> = { $minConfidence: 70 };
   if (onlyKnownStores) {
     where.push("storeId != 'unknown'");
   }
-  const params: Record<string, unknown> = {};
 
   const addListParams = (items: string[] | undefined, prefix: string) => {
     if (!items || !items.length) {
@@ -467,7 +503,9 @@ export const fetchNormalizedCoupons = async (options: FetchNormalizedCouponsOpti
   };
 
   if (options.query) {
-    where.push('(LOWER(deal) LIKE $query OR LOWER(store) LIKE $query OR LOWER(title) LIKE $query)');
+    where.push(
+      '(LOWER(deal) LIKE $query OR LOWER(store) LIKE $query OR LOWER(title) LIKE $query OR LOWER(category) LIKE $query)'
+    );
     params.$query = `%${options.query.trim().toLowerCase()}%`;
   }
   if (options.store) {
@@ -496,7 +534,7 @@ export const fetchNormalizedCoupons = async (options: FetchNormalizedCouponsOpti
       });
     }
   }
-  where.push("(expiresAt IS NULL OR expiresAt >= $now)");
+  where.push("(expiresAt IS NULL OR expiresAt = '' OR expiresAt >= $now)");
   params.$now = new Date().toISOString();
   const rows = await db.all<any[]>(
     `
@@ -522,7 +560,7 @@ export const fetchDigestCoupons = async (options: DigestOptions = {}) => {
   const db = await getDb();
   const limit = Math.min(Math.max(options.limit ?? 5, 1), 30);
   const minConfidence = Math.max(Math.min(options.minConfidence ?? 75, 100), 50);
-  const where: string[] = ["status = 'active'", "storeId != 'unknown'", 'confidenceScore >= $minConfidence'];
+  const where: string[] = [VISIBLE_STATUS_SQL, "storeId != 'unknown'", TRUSTED_SQL];
   const params: Record<string, unknown> = {
     $now: new Date().toISOString(),
     $minConfidence: minConfidence,
@@ -535,7 +573,7 @@ export const fetchDigestCoupons = async (options: DigestOptions = {}) => {
     });
     where.push(`storeId IN (${placeholders.join(', ')})`);
   }
-  where.push("(expiresAt IS NULL OR expiresAt >= $now)");
+  where.push("(expiresAt IS NULL OR expiresAt = '' OR expiresAt >= $now)");
   const rows = await db.all<any[]>(
     `
       SELECT *

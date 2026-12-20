@@ -29,4 +29,9 @@ export interface NormalizedFeedCoupon {
   verifiedCount: number;
   verified: boolean;
   lastVerifiedAt: string | null;
+  category: string;
+  discountText: string;
+  terms: string;
+  isOnline: boolean;
+  isInStore: boolean;
 }

@@ -29,6 +29,11 @@ export interface DealItem {
   verifiedCount: number;
   lastVerifiedAt: string | null;
   verified: boolean;
+  category?: string;
+  discountText?: string;
+  terms?: string;
+  isOnline?: boolean;
+  isInStore?: boolean;
 }
 
 export type CouponItem = DealItem;

@@ -1,7 +1,5 @@
 import Constants from 'expo-constants';
 
-const PRODUCTION_BASE = 'https://api.couponify.app';
-
 const normalizeUrl = (value: string) => {
   let trimmed = value.trim().replace(/\/+$/, '');
   if (!/^https?:\/\//i.test(trimmed)) {
@@ -23,12 +21,10 @@ const extractHostFromUri = (uri: string) => {
 };
 
 const deriveDevBaseUrl = () => {
-  if (!__DEV__) {
-    return PRODUCTION_BASE;
-  }
+  if (!__DEV__) return null;
   const hostUri =
     Constants.expoConfig?.hostUri ??
-    Constants.expoConfig?.debuggerHost ??
+    (Constants.expoConfig as { debuggerHost?: string } | null)?.debuggerHost ??
     Constants.manifest2?.extra?.expoClient?.hostUri ??
     Constants.manifest?.debuggerHost ??
     '';
@@ -52,8 +48,7 @@ export const getApiBaseUrl = () => {
   if (explicit) {
     cachedBaseUrl = normalizeUrl(explicit);
   } else {
-    const derived = deriveDevBaseUrl();
-    cachedBaseUrl = derived;
+    cachedBaseUrl = deriveDevBaseUrl();
   }
   console.log('[api] baseUrl', cachedBaseUrl ?? 'not configured');
   return cachedBaseUrl;

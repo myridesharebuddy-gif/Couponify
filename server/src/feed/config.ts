@@ -26,7 +26,9 @@ const storeSchema = z.object({
   domains: z.array(z.string()),
   aliases: z.array(z.string()),
   country: z.string(),
-  popularityWeight: z.number().int()
+  popularityWeight: z.number().int(),
+  website: z.string().optional(),
+  categories: z.array(z.string()).optional()
 });
 
 export type StoreEntry = z.infer<typeof storeSchema>;

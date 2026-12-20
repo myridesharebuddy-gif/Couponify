@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: couponify-api
+    runtime: docker
+    plan: starter
+    region: oregon
+    dockerContext: ./server
+    dockerfilePath: ./server/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /data/couponify.sqlite
+      - key: ADMIN_API_TOKEN
+        generateValue: true
+      - key: INGEST_CRON
+        value: '0 */6 * * *'
+      - key: SUPPORT_EMAIL
+        value: thesterlingblue@gmail.com
+    disk:
+      name: couponify-data
+      mountPath: /data
+      sizeGB: 1

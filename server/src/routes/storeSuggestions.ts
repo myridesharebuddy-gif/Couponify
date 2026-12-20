@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { env } from '../env';
+import { requireAdmin } from '../auth/admin';
 import {
   approveStoreSuggestion,
   createStoreSuggestion,
@@ -57,10 +57,7 @@ router.post('/:id/vote', async (req, res) => {
 });
 
 router.post('/:id/approve', async (req, res) => {
-  const providedKey = (req.headers['x-admin-key'] as string) || req.query.key;
-  if (providedKey !== env.storeSuggestionAdminKey) {
-    return res.status(401).json({ error: 'Unauthorized' });
-  }
+  if (!requireAdmin(req, res)) return;
   try {
     const store = await approveStoreSuggestion(req.params.id);
     res.json({ store });

@@ -1,8 +1,14 @@
 export const normalizeDomain = (value: string) => {
+  const candidate = value.trim();
+  if (!candidate) return '';
   try {
-    return new URL(value).hostname.toLowerCase();
+    return new URL(candidate).hostname.toLowerCase().replace(/^www\./, '');
   } catch {
-    return '';
+    try {
+      return new URL(`https://${candidate}`).hostname.toLowerCase().replace(/^www\./, '');
+    } catch {
+      return '';
+    }
   }
 };
 

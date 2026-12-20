@@ -1,9 +1,11 @@
 import { Router } from 'express';
+import { requireAdmin } from '../auth/admin';
 import { runFeedCycle } from '../feed/worker';
 
 const router = Router();
 
-router.post('/run', async (_req, res) => {
+router.post('/run', async (req, res) => {
+  if (!requireAdmin(req, res)) return;
   try {
     await runFeedCycle();
     res.json({ ok: true });

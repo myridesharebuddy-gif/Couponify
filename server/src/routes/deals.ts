@@ -6,6 +6,7 @@ import {
   incrementDealCopy,
   incrementDealSave,
   incrementDealView,
+  CouponNotFoundError,
   reportDeal,
   verifyDeal
 } from '../services/normalizedCouponRepository';
@@ -33,6 +34,14 @@ const querySchema = z.object({
 });
 
 const respondWithError = (res: any, error: unknown) => {
+  if (error instanceof CouponNotFoundError) {
+    res.status(404).json({ error: 'Coupon not found' });
+    return;
+  }
+  if (error instanceof Error && error.message === 'Missing device identifier') {
+    res.status(400).json({ error: 'Missing device identifier' });
+    return;
+  }
   console.error(error);
   res.status(500).json({ error: 'Unable to process request at this time.' });
 };
@@ -108,8 +117,21 @@ const createMetricRoute =
 router.post('/:id/copy', createMetricRoute((id) => incrementDealCopy(id)));
 router.post('/:id/save', createMetricRoute((id) => incrementDealSave(id)));
 router.post('/:id/view', createMetricRoute((id) => incrementDealView(id)));
-router.post('/:id/report', createMetricRoute((id) => reportDeal(id)));
-router.post('/:id/verify', createMetricRoute((id) => verifyDeal(id)));
+// Report and verify count once per device (x-device-id header), so one person can't hide or boost a coupon.
+const createFeedbackRoute =
+  (handler: (id: string, deviceId: string) => Promise<any>) =>
+  async (req: any, res: any) => {
+    try {
+      const deviceId = ensureDeviceId(req);
+      const result = await handler(req.params.id, deviceId.slice(0, 128));
+      res.json({ ok: true, deal: result });
+    } catch (error) {
+      respondWithError(res, error);
+    }
+  };
+
+router.post('/:id/report', createFeedbackRoute((id, deviceId) => reportDeal(id, deviceId)));
+router.post('/:id/verify', createFeedbackRoute((id, deviceId) => verifyDeal(id, deviceId)));
 
 router.get('/recommended', async (req, res) => {
   let deviceId: string;

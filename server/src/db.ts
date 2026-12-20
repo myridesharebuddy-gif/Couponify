@@ -1,4 +1,5 @@
 import path from 'path';
+import fs from 'fs';
 import sqlite3 from 'sqlite3';
 import { open, Database } from 'sqlite';
 
@@ -13,8 +14,10 @@ const ensureColumnExists = async (db: Database, table: string, column: string, d
 
 export const getDb = () => {
   if (!dbPromise) {
+    const databasePath = process.env.DATABASE_PATH || path.resolve(__dirname, '../data/coupons.sqlite');
+    fs.mkdirSync(path.dirname(databasePath), { recursive: true });
     dbPromise = open({
-      filename: path.resolve(__dirname, '../data/coupons.sqlite'),
+      filename: databasePath,
       driver: sqlite3.Database
     }).then(async (db) => {
       await db.exec(`
@@ -80,7 +83,10 @@ export const getDb = () => {
           code TEXT,
           link TEXT NOT NULL,
           expiresAtISO TEXT,
-          postedAtISO TEXT NOT NULL
+          postedAtISO TEXT NOT NULL,
+          status TEXT NOT NULL DEFAULT 'pending',
+          reviewedAt TEXT,
+          reviewNote TEXT
         );
         CREATE TABLE IF NOT EXISTS votes (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -168,6 +174,9 @@ export const getDb = () => {
       await ensureColumnExists(db, 'submissions', 'storeNameSnapshot', 'storeNameSnapshot TEXT');
       await ensureColumnExists(db, 'submissions', 'storeWebsiteSnapshot', 'storeWebsiteSnapshot TEXT');
       await ensureColumnExists(db, 'submissions', 'category', 'category TEXT');
+      await ensureColumnExists(db, 'submissions', 'status', "status TEXT NOT NULL DEFAULT 'pending'");
+      await ensureColumnExists(db, 'submissions', 'reviewedAt', 'reviewedAt TEXT');
+      await ensureColumnExists(db, 'submissions', 'reviewNote', 'reviewNote TEXT');
       await ensureColumnExists(db, 'normalized_coupons', 'storeId', 'storeId TEXT NOT NULL DEFAULT \'unknown\'');
       await ensureColumnExists(db, 'normalized_coupons', 'title', 'title TEXT NOT NULL DEFAULT \'\'');
       await ensureColumnExists(db, 'normalized_coupons', 'canonicalUrl', 'canonicalUrl TEXT NOT NULL DEFAULT \'\'');
@@ -191,7 +200,22 @@ export const getDb = () => {
       await ensureColumnExists(db, 'normalized_coupons', 'verifiedCount', 'verifiedCount INTEGER NOT NULL DEFAULT 0');
       await ensureColumnExists(db, 'normalized_coupons', 'lastVerifiedAt', 'lastVerifiedAt TEXT');
       await ensureColumnExists(db, 'normalized_coupons', 'flagCount', 'flagCount INTEGER NOT NULL DEFAULT 0');
+      await ensureColumnExists(db, 'normalized_coupons', 'category', "category TEXT NOT NULL DEFAULT ''");
+      await ensureColumnExists(db, 'normalized_coupons', 'discountText', "discountText TEXT NOT NULL DEFAULT ''");
+      await ensureColumnExists(db, 'normalized_coupons', 'terms', "terms TEXT NOT NULL DEFAULT ''");
+      await ensureColumnExists(db, 'normalized_coupons', 'isOnline', 'isOnline INTEGER NOT NULL DEFAULT 1');
+      await ensureColumnExists(db, 'normalized_coupons', 'isInStore', 'isInStore INTEGER NOT NULL DEFAULT 0');
       await db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_normalized_coupons_dedupe ON normalized_coupons(dedupeKey);');
+      // One report / one verify per device per coupon, so a single person cannot hide or boost an offer.
+      await db.exec(`
+        CREATE TABLE IF NOT EXISTS deal_feedback (
+          dealId TEXT NOT NULL,
+          deviceId TEXT NOT NULL,
+          kind TEXT NOT NULL,
+          createdAt TEXT NOT NULL,
+          PRIMARY KEY (dealId, deviceId, kind)
+        );
+      `);
       return db;
     });
   }

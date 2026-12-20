@@ -1,48 +1,49 @@
 # Couponify
 
-Monorepo hosting an Expo + React Native client and a Node + Express backend aggregating public coupon/deal sources.
+Couponify is a native coupon organizer backed by a moderated coupon API. The iOS client never ships template offers: it displays only active records returned by the API.
 
-## Setup
-
-```bash
-npm install
-cp server/.env.example server/.env
-```
-
-## Running (development)
-
-Start the backend and client in separate terminals:
+## Local development
 
 ```bash
 cd server
+npm install
+cp .env.example .env
 npm run dev
 ```
 
-```bash
-npx expo start -c
-```
-
-Set up the Expo app’s API target once per machine:
+In a second terminal:
 
 ```bash
-npm run set:dev-ip
+cd client
+npm install
+EXPO_PUBLIC_API_BASE_URL=http://YOUR_LAN_IP:4000 npx expo start
 ```
 
-That overwrites `client/.env` with `EXPO_PUBLIC_API_BASE_URL=http://<your-lan-ip>:4000`. The app logs `[api] baseUrl ...` on launch. You must keep your backend running on port 4000 locally so Expo can reach it (no default to localhost on devices).
+## Loading coupons
 
-## Expo runtime troubleshooting
+Coupons you have checked yourself (or that come from an affiliate/partner feed whose terms allow publishing) go live through the admin import:
 
-If you hit Hermes errors or Metro reports `main` isn’t registered, run `npm run rebuild:expo` from `client/` and then restart Expo via `npx expo start -c`. Follow the detailed guidance in `client/README_DEV_FIXES.md` to kill stray Metro servers and keep SDK 49 packages aligned.
+```bash
+cd server
+node tools/import-coupons.mjs ../coupons/starter-offers.csv --dry-run     # check the file first
+COUPONIFY_API=https://YOUR-API.onrender.com ADMIN_API_TOKEN=... \
+  node tools/import-coupons.mjs ../coupons/starter-offers.csv
+```
 
-## Environment
+- Copy `coupons/TEMPLATE.csv` to start a new batch. Columns: store, code (blank = no code needed), title, discount, details, url (https), expires (YYYY-MM-DD), category, online, in_store.
+- Store names are matched to the 385-store catalog in `server/config/stores.json` (22 categories). Unknown stores are still accepted and shown as-is.
+- Re-importing the same file updates coupons instead of duplicating them.
+- Admin API (header `x-admin-token`): `GET /api/admin/coupons`, `POST /api/admin/coupons/:id/remove`, `POST /api/admin/coupons/:id/restore`, plus the submission review endpoints.
+- Three different devices tapping "Didn't work" pulls a coupon from the feed until you restore it.
 
-- `server/.env` (copy from `server/.env.example`) configures provider feeds and admin tokens.
-- Use `EXPO_PUBLIC_API_URL` (prefixed with `EXPO_PUBLIC_` so Expo picks it up) when pointing the client at a remote server.
+## Production release
 
-## Verification checklist
-1. `npm run dev:server` starts the Express API with SQLite, ingestion worker, and `/health`.
-2. `npm run dev:client` kicks off the Expo app that respects the configured API base URL.
-3. The Home feed shows cards, the For You tab refreshes at the new server URL, and trending stores scroll horizontally.
-4. The Detail screen exposes verify/report actions; copies trigger server metrics.
-5. The Submit screen posts through `/api/submissions`; you can confirm entries in SQLite.
-6. Notification preferences, daily digest scheduling, and watchlist alerts react to backend data changes.
+1. Deploy `server/` with its [deployment guide](server/DEPLOYMENT.md) and a persistent `/data` volume. Set `ADMIN_API_TOKEN` and `SUPPORT_EMAIL`.
+2. Check `https://YOUR-API/health`, `/privacy` and `/support`. Use the last two as the Privacy Policy URL and Support URL in App Store Connect and Google Play.
+3. Import your coupons (above) and confirm they appear in `/api/deals`.
+4. Add the API's public HTTPS URL to EAS production as `EXPO_PUBLIC_API_BASE_URL`.
+5. Build and submit from `client/`: `npx eas build --platform ios --profile production`, then `npx eas submit -p ios`. Android: `npx eas build --platform android --profile production`.
+
+Do not enable scraped or unlicensed feeds. Connect an affiliate or partner feed only after its publishing terms allow use in Couponify.
+
+`_archive/` holds the pre-fix backup and the unused code and config that were moved out of the build on 2026-12-20. It is not part of the app.

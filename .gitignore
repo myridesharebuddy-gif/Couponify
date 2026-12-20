@@ -24,3 +24,6 @@ node_modules/
 node_modules/
 **/node_modules/
 
+
+# Backups and code moved out of the build
+_archive/

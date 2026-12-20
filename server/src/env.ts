@@ -9,6 +9,7 @@ const {
   ADS_ENABLED,
   PROVIDER_REFRESH_MINUTES,
   STORE_SUGGESTION_ADMIN_KEY,
+  ADMIN_API_TOKEN,
   AFFILIATE_FEEDS,
   INGEST_CRON
 } = process.env;
@@ -19,7 +20,7 @@ export const env = {
   rssFeeds: (RSS_FEEDS ?? '').split(',').map((value) => value.trim()).filter(Boolean),
   adsEnabled: ADS_ENABLED === 'true',
   refreshMinutes: Number(PROVIDER_REFRESH_MINUTES ?? 10),
-  storeSuggestionAdminKey: STORE_SUGGESTION_ADMIN_KEY ?? 'couponify-admin',
+  adminApiToken: ADMIN_API_TOKEN ?? STORE_SUGGESTION_ADMIN_KEY ?? '',
   ingestCron: INGEST_CRON ?? '0 */6 * * *'
 };
 
