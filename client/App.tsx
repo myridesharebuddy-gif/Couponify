@@ -316,7 +316,6 @@ const CouponFeedState = ({
 const HomeScreen = ({ navigation }: { navigation: any }) => {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [showExpired, setShowExpired] = useState(false);
   const { savedCouponIds, expiredCouponIds, coupons, isLoadingCoupons, couponLoadError, refreshCoupons } = useCouponState();
   const categories = useMemo(() => Array.from(new Set(coupons.map((coupon) => coupon.category))).sort(), [coupons]);
 
@@ -325,10 +324,10 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
       filterCoupons(coupons, {
         query,
         category: selectedCategory,
-        showExpired,
+        showExpired: false,
         expiredCouponIds,
       }),
-    [coupons, expiredCouponIds, query, selectedCategory, showExpired],
+    [coupons, expiredCouponIds, query, selectedCategory],
   );
   const featuredCoupons = filteredCoupons.slice(0, 5);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -393,15 +392,6 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
 
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Categories</Text>
-              <View style={styles.toggleRow}>
-                <Text style={styles.toggleLabel}>Show expired</Text>
-                <Switch
-                  value={showExpired}
-                  onValueChange={setShowExpired}
-                  trackColor={{ false: colors.surface, true: colors.accent }}
-                  thumbColor={showExpired ? colors.background : colors.cream}
-                />
-              </View>
             </View>
 
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
@@ -479,7 +469,6 @@ const CouponListScreen = ({ route, navigation }: { route: any; navigation: any }
   const [query, setQuery] = useState(params.query ?? '');
   const [onlineOnly, setOnlineOnly] = useState(Boolean(params.isOnline));
   const [inStoreOnly, setInStoreOnly] = useState(Boolean(params.isInStore));
-  const [showExpired, setShowExpired] = useState(false);
   const { expiredCouponIds, coupons } = useCouponState();
 
   const filteredCoupons = useMemo(
@@ -490,10 +479,10 @@ const CouponListScreen = ({ route, navigation }: { route: any; navigation: any }
         storeName: params.storeName ?? null,
         isOnline: onlineOnly,
         isInStore: inStoreOnly,
-        showExpired,
+        showExpired: false,
         expiredCouponIds,
       }),
-    [coupons, expiredCouponIds, inStoreOnly, onlineOnly, params.category, params.storeName, query, showExpired],
+    [coupons, expiredCouponIds, inStoreOnly, onlineOnly, params.category, params.storeName, query],
   );
 
   return (
@@ -512,7 +501,6 @@ const CouponListScreen = ({ route, navigation }: { route: any; navigation: any }
         <View style={styles.filterRow}>
           <FilterButton label="Online" active={onlineOnly} onPress={() => setOnlineOnly((value) => !value)} />
           <FilterButton label="In store" active={inStoreOnly} onPress={() => setInStoreOnly((value) => !value)} />
-          <FilterButton label="Expired" active={showExpired} onPress={() => setShowExpired((value) => !value)} />
         </View>
       </View>
       <CouponListView data={filteredCoupons} navigation={navigation} />
