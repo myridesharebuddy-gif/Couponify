@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Image, StyleSheet, View, useWindowDimensions, Easing } from 'react-native';
+import { Animated, Image, Platform, StyleSheet, Text, View, useWindowDimensions, Easing } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme';
 
@@ -50,6 +50,9 @@ const AnimatedSplashScreen = ({ onDone }: { onDone: () => void }) => {
           resizeMode="contain"
         />
       </View>
+      <Text style={[styles.dedication, { color: theme.text }]} accessibilityRole="text">
+        Dedicated to my Wife
+      </Text>
     </SafeAreaView>
   );
 };
@@ -66,6 +69,15 @@ const styles = StyleSheet.create({
   },
   logo: {
     position: 'absolute'
+  },
+  dedication: {
+    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+    fontStyle: 'italic',
+    fontSize: 16,
+    letterSpacing: 0.3,
+    textAlign: 'center',
+    opacity: 0.85,
+    marginBottom: 8
   },
 });
 
