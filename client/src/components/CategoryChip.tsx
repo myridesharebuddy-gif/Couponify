@@ -23,13 +23,13 @@ const CategoryChip = ({ label, selected = false, onPress }: Props) => (
 
 const styles = StyleSheet.create({
   chip: {
-    minHeight: 38,
+    minHeight: 33,
     justifyContent: 'center',
     borderRadius: 8,
     borderWidth: 1,
     borderColor: palette.gold,
     backgroundColor: palette.emeraldDeep,
-    paddingHorizontal: 14,
+    paddingHorizontal: 10,
   },
   selectedChip: {
     borderColor: palette.gold,
@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   },
   label: {
     color: palette.cream,
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '700',
   },
   selectedLabel: {

@@ -11,7 +11,7 @@ type Props = {
 
 const SearchBar = ({ value, onChangeText, placeholder = 'Search coupons' }: Props) => (
   <View style={styles.container}>
-    <Ionicons name="search" color={palette.goldMuted} size={20} />
+    <Ionicons name="search" color={palette.goldMuted} size={17} />
     <TextInput
       value={value}
       onChangeText={onChangeText}
@@ -27,21 +27,21 @@ const SearchBar = ({ value, onChangeText, placeholder = 'Search coupons' }: Prop
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 48,
+    minHeight: 41,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: palette.gold,
     backgroundColor: palette.emeraldDeep,
-    paddingHorizontal: 14,
+    paddingHorizontal: 10,
   },
   input: {
     flex: 1,
     color: palette.cream,
-    fontSize: 16,
-    minHeight: 46,
+    fontSize: 14,
+    minHeight: 40,
   },
 });
 

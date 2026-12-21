@@ -352,7 +352,7 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
                     accessibilityRole="button"
                     accessibilityLabel="Share a coupon"
                   >
-                    <Ionicons name="add" size={24} color={colors.accent} />
+                    <Ionicons name="add" size={21} color={colors.accent} />
                   </Pressable>
                   <Pressable
                     onPress={() => navigation.navigate('CouponList', { title: 'All Coupons' })}
@@ -360,7 +360,7 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
                     accessibilityRole="button"
                     accessibilityLabel="View all coupons"
                   >
-                    <Ionicons name="albums-outline" size={22} color={colors.accent} />
+                    <Ionicons name="albums-outline" size={19} color={colors.accent} />
                   </Pressable>
                 </View>
               }
@@ -494,7 +494,7 @@ const CouponListScreen = ({ route, navigation }: { route: any; navigation: any }
         subtitle={`${filteredCoupons.length} ${filteredCoupons.length === 1 ? 'offer' : 'offers'} available`}
         action={
           <Pressable onPress={() => navigation.goBack()} style={styles.iconButton} accessibilityRole="button">
-            <Ionicons name="close" size={22} color={colors.accent} />
+            <Ionicons name="close" size={19} color={colors.accent} />
           </Pressable>
         }
       />
@@ -591,7 +591,7 @@ const CouponDetailScreen = ({ route, navigation }: { route: any; navigation: any
 
         <View style={styles.codePanel}>
           <Text style={styles.panelLabel}>{hasCode ? 'Coupon code' : 'No code needed'}</Text>
-          <Text style={styles.codeLarge}>{hasCode ? coupon.code : 'Discount applies automatically'}</Text>
+          <Text style={[styles.codeLarge, !hasCode && styles.codeNote]}>{hasCode ? coupon.code : 'Discount applies automatically'}</Text>
           <Text style={[styles.expirationDetail, isExpired && styles.expirationExpired]}>
             {formatExpiration(coupon)}
           </Text>
@@ -600,7 +600,7 @@ const CouponDetailScreen = ({ route, navigation }: { route: any; navigation: any
             disabled={isExpired}
             style={[styles.primaryButton, isExpired && styles.disabledButton]}
           >
-            <Ionicons name={hasCode ? 'copy-outline' : 'open-outline'} color={colors.input} size={18} />
+            <Ionicons name={hasCode ? 'copy-outline' : 'open-outline'} color={colors.input} size={15} />
             <Text style={styles.primaryButtonText}>{isExpired ? 'Expired' : hasCode ? 'Copy code' : 'Shop this deal'}</Text>
           </Pressable>
           <Pressable
@@ -609,7 +609,7 @@ const CouponDetailScreen = ({ route, navigation }: { route: any; navigation: any
             }}
             style={styles.secondaryButton}
           >
-            <Ionicons name={isSaved ? 'bookmark' : 'bookmark-outline'} color={colors.accent} size={18} />
+            <Ionicons name={isSaved ? 'bookmark' : 'bookmark-outline'} color={colors.accent} size={15} />
             <Text style={styles.secondaryButtonText}>{isSaved ? 'Saved' : 'Save coupon'}</Text>
           </Pressable>
         </View>
@@ -620,7 +620,7 @@ const CouponDetailScreen = ({ route, navigation }: { route: any; navigation: any
 
         <Pressable onPress={openSource} style={styles.linkButton}>
           <Text style={styles.linkButtonText}>{hasCode ? 'Go to store' : 'Open offer source'}</Text>
-          <Ionicons name="open-outline" color={colors.accent} size={18} />
+          <Ionicons name="open-outline" color={colors.accent} size={15} />
         </Pressable>
 
         {!isExpired ? (
@@ -628,11 +628,11 @@ const CouponDetailScreen = ({ route, navigation }: { route: any; navigation: any
             <Text style={styles.infoTitle}>Did this offer work?</Text>
             <View style={styles.feedbackRow}>
               <Pressable onPress={() => sendFeedback('verify')} style={styles.feedbackButton} accessibilityRole="button">
-                <Ionicons name="thumbs-up-outline" color={colors.accent} size={18} />
+                <Ionicons name="thumbs-up-outline" color={colors.accent} size={15} />
                 <Text style={styles.secondaryButtonText}>It worked</Text>
               </Pressable>
               <Pressable onPress={() => sendFeedback('report')} style={styles.feedbackButton} accessibilityRole="button">
-                <Ionicons name="thumbs-down-outline" color={colors.accent} size={18} />
+                <Ionicons name="thumbs-down-outline" color={colors.accent} size={15} />
                 <Text style={styles.secondaryButtonText}>Didn't work</Text>
               </Pressable>
             </View>
@@ -652,7 +652,7 @@ const InfoBlock = ({ title, body }: { title: string; body: string }) => (
 
 const BackButton = ({ navigation }: { navigation: any }) => (
   <Pressable onPress={() => navigation.goBack()} style={styles.iconButton} accessibilityRole="button">
-    <Ionicons name="chevron-back" size={22} color={colors.accent} />
+    <Ionicons name="chevron-back" size={19} color={colors.accent} />
   </Pressable>
 );
 
@@ -737,7 +737,7 @@ const SavedCouponsScreen = ({ navigation }: { navigation: any }) => {
               style={styles.iconButton}
               accessibilityRole="button"
             >
-              <Ionicons name="trash-outline" size={20} color={colors.danger} />
+              <Ionicons name="trash-outline" size={17} color={colors.danger} />
             </Pressable>
           ) : null
         }
@@ -781,7 +781,7 @@ const SettingsScreen = () => {
             }
             style={styles.secondaryButton}
           >
-            <Ionicons name="trash-outline" size={18} color={colors.accent} />
+            <Ionicons name="trash-outline" size={15} color={colors.accent} />
             <Text style={styles.secondaryButtonText}>Clear saved coupons</Text>
           </Pressable>
         </View>
@@ -811,7 +811,7 @@ const SettingsLink = ({ label, page, icon }: { label: string; page: 'privacy' | 
     }}
     style={styles.linkButton}
   >
-    <Ionicons name={icon as any} color={colors.accent} size={18} />
+    <Ionicons name={icon as any} color={colors.accent} size={15} />
     <Text style={styles.linkButtonText}>{label}</Text>
   </Pressable>
 );
@@ -924,7 +924,7 @@ const MainTabs = () => (
                 : focused
                   ? 'settings'
                   : 'settings-outline';
-        return <Ionicons name={iconName as any} size={size} color={color} />;
+        return <Ionicons name={iconName as any} size={Math.round(size * 0.85)} color={color} />;
       },
     })}
   >
@@ -976,42 +976,42 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   listContent: {
-    padding: 16,
-    paddingBottom: 28,
+    padding: 12,
+    paddingBottom: 21,
   },
   fixedContent: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     paddingBottom: 4,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    gap: 14,
-    marginBottom: 16,
+    gap: 10,
+    marginBottom: 12,
   },
   headerCopy: {
     flex: 1,
   },
   headerActions: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 6,
   },
   screenTitle: {
     color: colors.accent,
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 28,
+    fontWeight: '700',
     letterSpacing: 0,
   },
   screenSubtitle: {
     color: colors.subtext,
-    fontSize: 15,
-    lineHeight: 21,
-    marginTop: 6,
+    fontSize: 13,
+    lineHeight: 18,
+    marginTop: 4,
   },
   iconButton: {
-    width: 42,
-    height: 42,
+    width: 35,
+    height: 35,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
@@ -1021,8 +1021,8 @@ const styles = StyleSheet.create({
   },
   statsRow: {
     flexDirection: 'row',
-    gap: 10,
-    marginTop: 14,
+    gap: 8,
+    marginTop: 10,
   },
   statBox: {
     flex: 1,
@@ -1030,90 +1030,90 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
-    padding: 12,
+    padding: 9,
   },
   statValue: {
     color: colors.accent,
-    fontSize: 24,
-    fontWeight: '900',
+    fontSize: 21,
+    fontWeight: '700',
   },
   statLabel: {
     color: colors.subtext,
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 11,
+    fontWeight: '600',
     marginTop: 2,
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
-    marginTop: 22,
-    marginBottom: 10,
+    gap: 9,
+    marginTop: 16,
+    marginBottom: 8,
   },
   sectionTitle: {
     color: colors.accent,
-    fontSize: 18,
-    fontWeight: '900',
+    fontSize: 15,
+    fontWeight: '700',
   },
   linkText: {
     color: colors.accent,
-    fontSize: 14,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '600',
   },
   toggleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
   toggleLabel: {
     color: colors.subtext,
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: '700',
   },
   chipRow: {
-    gap: 8,
+    gap: 6,
     paddingRight: 16,
   },
   feedState: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 32,
+    paddingVertical: 24,
   },
   feedStateTitle: {
     color: colors.subtext,
-    fontSize: 14,
-    fontWeight: '800',
-    marginTop: 14,
+    fontSize: 12,
+    fontWeight: '600',
+    marginTop: 10,
   },
   retryButton: {
-    minHeight: 42,
+    minHeight: 40,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: colors.accent,
     borderRadius: 8,
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
   },
   retryButtonText: {
     color: colors.accent,
-    fontSize: 14,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
   },
   filterRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 12,
+    gap: 6,
+    marginTop: 9,
   },
   filterButton: {
-    minHeight: 36,
+    minHeight: 31,
     justifyContent: 'center',
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
-    paddingHorizontal: 12,
+    paddingHorizontal: 9,
   },
   activeFilterButton: {
     borderColor: colors.accent,
@@ -1121,25 +1121,25 @@ const styles = StyleSheet.create({
   },
   filterText: {
     color: colors.text,
-    fontWeight: '800',
+    fontWeight: '600',
   },
   activeFilterText: {
     color: colors.accent,
   },
   detailContent: {
-    padding: 16,
-    paddingBottom: 28,
+    padding: 12,
+    paddingBottom: 21,
   },
   detailHero: {
     borderRadius: 8,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 18,
+    padding: 14,
   },
   detailMark: {
-    width: 58,
-    height: 58,
+    width: 49,
+    height: 49,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
@@ -1147,216 +1147,219 @@ const styles = StyleSheet.create({
   },
   detailInitial: {
     color: colors.accent,
-    fontSize: 26,
-    fontWeight: '900',
+    fontSize: 22,
+    fontWeight: '700',
   },
   detailDiscount: {
     color: colors.accent,
-    fontSize: 36,
-    fontWeight: '900',
-    marginTop: 18,
+    fontSize: 31,
+    fontWeight: '700',
+    marginTop: 14,
   },
   detailTitle: {
     color: colors.text,
-    fontSize: 22,
-    fontWeight: '900',
-    marginTop: 6,
+    fontSize: 19,
+    fontWeight: '700',
+    marginTop: 4,
   },
   detailDescription: {
     color: colors.subtext,
-    fontSize: 15,
-    lineHeight: 22,
-    marginTop: 8,
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 6,
   },
   badgeRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 14,
+    gap: 6,
+    marginTop: 10,
   },
   detailBadge: {
     color: colors.accent,
     backgroundColor: colors.background,
     borderRadius: 8,
     overflow: 'hidden',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    fontSize: 12,
-    fontWeight: '800',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    fontSize: 11,
+    fontWeight: '600',
   },
   usedBadge: {
     color: colors.accent,
     backgroundColor: colors.surface,
     borderRadius: 8,
     overflow: 'hidden',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    fontSize: 12,
-    fontWeight: '800',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    fontSize: 11,
+    fontWeight: '600',
   },
   expiredBadge: {
     color: colors.danger,
     backgroundColor: colors.dangerSurface,
     borderRadius: 8,
     overflow: 'hidden',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    fontSize: 12,
-    fontWeight: '800',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    fontSize: 11,
+    fontWeight: '600',
   },
   codePanel: {
     borderRadius: 8,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 18,
-    marginTop: 12,
+    padding: 14,
+    marginTop: 9,
   },
   panelLabel: {
     color: colors.subtext,
-    fontSize: 12,
-    fontWeight: '900',
+    fontSize: 11,
+    fontWeight: '700',
     textTransform: 'uppercase',
   },
   codeLarge: {
     color: colors.accent,
-    fontSize: 28,
-    fontWeight: '900',
+    fontSize: 24,
+    fontWeight: '700',
     letterSpacing: 0,
-    marginTop: 6,
+    marginTop: 4,
+  },
+  codeNote: {
+    fontSize: 17,
   },
   expirationDetail: {
     color: colors.subtext,
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '700',
-    marginTop: 6,
+    marginTop: 4,
   },
   expirationExpired: {
     color: colors.danger,
   },
   primaryButton: {
-    minHeight: 48,
+    minHeight: 41,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: 6,
     borderRadius: 8,
     backgroundColor: colors.accent,
-    marginTop: 16,
+    marginTop: 12,
   },
   disabledButton: {
     backgroundColor: colors.disabled,
   },
   primaryButtonText: {
     color: colors.input,
-    fontSize: 16,
-    fontWeight: '900',
+    fontSize: 14,
+    fontWeight: '700',
   },
   secondaryButton: {
-    minHeight: 46,
+    minHeight: 40,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: 6,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.accent,
     backgroundColor: colors.surface,
-    marginTop: 10,
+    marginTop: 8,
   },
   secondaryButtonText: {
     color: colors.accent,
-    fontSize: 15,
-    fontWeight: '900',
+    fontSize: 13,
+    fontWeight: '700',
   },
   infoBlock: {
     borderRadius: 8,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 16,
-    marginTop: 12,
+    padding: 12,
+    marginTop: 9,
   },
   infoTitle: {
     color: colors.accent,
-    fontSize: 16,
-    fontWeight: '900',
+    fontSize: 14,
+    fontWeight: '700',
   },
   infoBody: {
     color: colors.subtext,
-    fontSize: 14,
-    lineHeight: 21,
-    marginTop: 6,
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 4,
   },
   linkButton: {
-    minHeight: 48,
+    minHeight: 41,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: 6,
     borderRadius: 8,
     backgroundColor: colors.background,
-    marginTop: 12,
+    marginTop: 9,
   },
   linkButtonText: {
     color: colors.accent,
-    fontSize: 15,
-    fontWeight: '900',
+    fontSize: 13,
+    fontWeight: '700',
   },
   settingsCard: {
     borderRadius: 8,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 16,
+    padding: 12,
   },
   settingsTitle: {
     color: colors.accent,
-    fontSize: 18,
-    fontWeight: '900',
+    fontSize: 15,
+    fontWeight: '700',
   },
   settingsBody: {
     color: colors.subtext,
-    fontSize: 14,
-    lineHeight: 21,
-    marginTop: 6,
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 4,
   },
   settingsStats: {
-    gap: 6,
-    marginTop: 14,
+    gap: 4,
+    marginTop: 10,
   },
   settingsStat: {
     color: colors.text,
-    fontSize: 14,
-    fontWeight: '800',
+    fontSize: 12,
+    fontWeight: '600',
   },
   submitCard: {
     borderRadius: 8,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 16,
+    padding: 12,
   },
   submitLabel: {
     color: colors.accent,
-    fontSize: 13,
-    fontWeight: '900',
-    marginBottom: 7,
-    marginTop: 14,
+    fontSize: 11,
+    fontWeight: '700',
+    marginBottom: 5,
+    marginTop: 10,
   },
   textInput: {
-    minHeight: 48,
+    minHeight: 41,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.background,
     color: colors.text,
-    fontSize: 16,
-    paddingHorizontal: 12,
+    fontSize: 14,
+    paddingHorizontal: 9,
   },
   notesInput: {
-    minHeight: 108,
-    paddingTop: 12,
+    minHeight: 93,
+    paddingTop: 9,
     textAlignVertical: 'top',
   },
   feedbackCard: {
@@ -1364,41 +1367,40 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 16,
-    marginTop: 12,
+    padding: 12,
+    marginTop: 9,
   },
   feedbackRow: {
     flexDirection: 'row',
-    gap: 10,
-    marginTop: 10,
+    gap: 8,
+    marginTop: 8,
   },
   feedbackButton: {
     flex: 1,
-    minHeight: 44,
+    minHeight: 40,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
+    gap: 4,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.accent,
   },
   versionText: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 11,
     textAlign: 'center',
-    marginTop: 18,
+    marginTop: 14,
   },
   tabBar: {
-    height: 62,
-    paddingBottom: 6,
-    paddingTop: 6,
+    // No fixed height: React Navigation adds the iPhone home-indicator inset itself.
+    paddingTop: 4,
     borderTopColor: colors.border,
     backgroundColor: colors.surface,
   },
   tabLabel: {
-    fontSize: 12,
-    fontWeight: '800',
+    fontSize: 11,
+    fontWeight: '600',
   },
 });
 

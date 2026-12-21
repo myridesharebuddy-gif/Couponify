@@ -35,7 +35,7 @@ const CouponCard = ({ coupon, isSaved, isUsed = false, isExpired = false, onPres
         accessibilityLabel={isSaved ? 'Remove saved coupon' : 'Save coupon'}
         style={styles.saveButton}
       >
-        <Ionicons name={isSaved ? 'bookmark' : 'bookmark-outline'} size={22} color={palette.gold} />
+        <Ionicons name={isSaved ? 'bookmark' : 'bookmark-outline'} size={19} color={palette.gold} />
       </Pressable>
     </View>
 
@@ -71,8 +71,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.gold,
     backgroundColor: palette.emeraldDeep,
-    padding: 16,
-    marginBottom: 12,
+    padding: 12,
+    marginBottom: 9,
   },
   expiredCard: {
     opacity: 0.62,
@@ -80,11 +80,11 @@ const styles = StyleSheet.create({
   topRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
   },
   storeMark: {
-    width: 42,
-    height: 42,
+    width: 35,
+    height: 35,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
@@ -92,51 +92,51 @@ const styles = StyleSheet.create({
   },
   storeInitial: {
     color: palette.gold,
-    fontSize: 18,
-    fontWeight: '900',
+    fontSize: 15,
+    fontWeight: '700',
   },
   headerText: {
     flex: 1,
   },
   storeName: {
     color: palette.cream,
-    fontSize: 15,
-    fontWeight: '800',
+    fontSize: 13,
+    fontWeight: '600',
   },
   category: {
     color: palette.goldMuted,
-    fontSize: 13,
+    fontSize: 11,
     marginTop: 2,
   },
   saveButton: {
-    width: 36,
-    height: 36,
+    width: 30,
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
   },
   discount: {
     color: palette.gold,
-    fontSize: 28,
-    fontWeight: '900',
-    marginTop: 14,
+    fontSize: 24,
+    fontWeight: '700',
+    marginTop: 10,
   },
   title: {
     color: palette.cream,
-    fontSize: 17,
-    fontWeight: '800',
-    marginTop: 6,
+    fontSize: 15,
+    fontWeight: '600',
+    marginTop: 4,
   },
   description: {
     color: palette.goldMuted,
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 6,
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 4,
   },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    marginTop: 14,
+    gap: 8,
+    marginTop: 10,
     flexWrap: 'wrap',
   },
   codePill: {
@@ -144,17 +144,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.gold,
     backgroundColor: palette.ink,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
   },
   codeText: {
     color: palette.gold,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 0,
   },
   expiration: {
     color: palette.goldMuted,
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: '700',
   },
   expiredText: {
@@ -163,38 +164,38 @@ const styles = StyleSheet.create({
   badgeRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 12,
+    gap: 6,
+    marginTop: 9,
   },
   badge: {
     color: palette.gold,
     backgroundColor: palette.emerald,
     borderRadius: 8,
     overflow: 'hidden',
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    fontSize: 12,
-    fontWeight: '800',
+    paddingHorizontal: 7,
+    paddingVertical: 4,
+    fontSize: 11,
+    fontWeight: '600',
   },
   usedBadge: {
     color: palette.gold,
     backgroundColor: palette.ink,
     borderRadius: 8,
     overflow: 'hidden',
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    fontSize: 12,
-    fontWeight: '800',
+    paddingHorizontal: 7,
+    paddingVertical: 4,
+    fontSize: 11,
+    fontWeight: '600',
   },
   expiredBadge: {
     color: '#991B1B',
     backgroundColor: '#FEE2E2',
     borderRadius: 8,
     overflow: 'hidden',
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    fontSize: 12,
-    fontWeight: '800',
+    paddingHorizontal: 7,
+    paddingVertical: 4,
+    fontSize: 11,
+    fontWeight: '600',
   },
 });
 

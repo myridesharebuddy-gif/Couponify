@@ -23,26 +23,26 @@ const StoreCard = ({ storeName, couponCount, categories, onPress }: Props) => (
         {couponCount} {couponCount === 1 ? 'coupon' : 'coupons'} · {categories.join(', ')}
       </Text>
     </View>
-    <Ionicons name="chevron-forward" color={palette.goldMuted} size={20} />
+    <Ionicons name="chevron-forward" color={palette.goldMuted} size={17} />
   </Pressable>
 );
 
 const styles = StyleSheet.create({
   card: {
-    minHeight: 74,
+    minHeight: 64,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 9,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: palette.gold,
     backgroundColor: palette.emeraldDeep,
-    paddingHorizontal: 14,
-    marginBottom: 10,
+    paddingHorizontal: 10,
+    marginBottom: 8,
   },
   storeMark: {
-    width: 46,
-    height: 46,
+    width: 39,
+    height: 39,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
@@ -50,20 +50,20 @@ const styles = StyleSheet.create({
   },
   storeInitial: {
     color: palette.gold,
-    fontSize: 20,
-    fontWeight: '900',
+    fontSize: 17,
+    fontWeight: '700',
   },
   copy: {
     flex: 1,
   },
   name: {
     color: palette.cream,
-    fontSize: 16,
-    fontWeight: '800',
+    fontSize: 14,
+    fontWeight: '600',
   },
   meta: {
     color: palette.goldMuted,
-    fontSize: 13,
+    fontSize: 11,
     marginTop: 4,
   },
 });
