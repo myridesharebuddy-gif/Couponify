@@ -27,6 +27,8 @@ import CouponCard from './src/components/CouponCard';
 import EmptyState from './src/components/EmptyState';
 import SearchBar from './src/components/SearchBar';
 import StoreCard from './src/components/StoreCard';
+import StorePickerWheel, { OTHER_STORE } from './src/components/StorePickerWheel';
+import storeList from './src/data/storeList.json';
 import type { Coupon } from './src/data/coupons';
 import {
   clearSavedCoupons,
@@ -232,6 +234,13 @@ const Header = ({
       {subtitle ? <Text style={styles.screenSubtitle}>{subtitle}</Text> : null}
     </View>
     {action}
+  </View>
+);
+
+// For screens whose header sits directly in the screen (not inside a padded list or scroll view).
+const PaddedHeader = (props: React.ComponentProps<typeof Header>) => (
+  <View style={styles.headerPad}>
+    <Header {...props} />
   </View>
 );
 
@@ -489,11 +498,11 @@ const CouponListScreen = ({ route, navigation }: { route: any; navigation: any }
 
   return (
     <Screen>
-      <Header
+      <PaddedHeader
         title={params.title ?? params.storeName ?? params.category ?? 'Coupons'}
         subtitle={`${filteredCoupons.length} ${filteredCoupons.length === 1 ? 'offer' : 'offers'} available`}
         action={
-          <Pressable onPress={() => navigation.goBack()} style={styles.iconButton} accessibilityRole="button">
+          <Pressable onPress={() => navigation.goBack()} style={styles.iconButton} accessibilityRole="button" accessibilityLabel="Close">
             <Ionicons name="close" size={19} color={colors.accent} />
           </Pressable>
         }
@@ -524,7 +533,7 @@ const CouponDetailScreen = ({ route, navigation }: { route: any; navigation: any
   if (!coupon) {
     return (
       <Screen>
-        <Header title="Coupon not found" action={<BackButton navigation={navigation} />} />
+        <PaddedHeader title="Coupon not found" action={<BackButton navigation={navigation} />} />
         <EmptyState title="Coupon unavailable" message="This coupon could not be found." />
       </Screen>
     );
@@ -716,7 +725,7 @@ const SavedCouponsScreen = ({ navigation }: { navigation: any }) => {
 
   return (
     <Screen>
-      <Header
+      <PaddedHeader
         title="Saved"
         subtitle="Coupons you saved for later."
         action={
@@ -817,12 +826,20 @@ const SettingsLink = ({ label, page, icon }: { label: string; page: 'privacy' | 
 );
 
 const SubmitCouponScreen = ({ navigation }: { navigation: any }) => {
+  const [store, setStore] = useState<string | null>(null);
+  const [otherStore, setOtherStore] = useState('');
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [website, setWebsite] = useState('');
   const [code, setCode] = useState('');
   const [notes, setNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const submitCoupon = async () => {
+    const storeName = store === OTHER_STORE ? otherStore.trim() : store;
+    if (!storeName) {
+      Alert.alert('Store required', store === OTHER_STORE ? 'Type the name of the store.' : 'Choose the store this coupon is for.');
+      return;
+    }
     const normalizedWebsite = website.trim();
     const normalizedCode = code.trim().toUpperCase();
     if (!/^https:\/\//i.test(normalizedWebsite)) {
@@ -841,6 +858,7 @@ const SubmitCouponScreen = ({ navigation }: { navigation: any }) => {
     setIsSubmitting(true);
     try {
       await submitCouponForReview({
+        store: storeName,
         website: normalizedWebsite,
         code: normalizedCode,
         notes: notes.trim(),
@@ -859,6 +877,28 @@ const SubmitCouponScreen = ({ navigation }: { navigation: any }) => {
       <ScrollView contentContainerStyle={styles.detailContent} keyboardShouldPersistTaps="handled">
         <Header title="Share a coupon" subtitle="Only verified offers appear in Couponify." action={<BackButton navigation={navigation} />} />
         <View style={styles.submitCard}>
+          <Text style={styles.submitLabel}>Store</Text>
+          <Pressable
+            onPress={() => setPickerOpen(true)}
+            style={[styles.textInput, styles.pickerField]}
+            accessibilityRole="button"
+            accessibilityLabel={store ? `Store: ${store}. Change store` : 'Choose a store'}
+          >
+            <Text style={[styles.pickerValue, !store && styles.pickerPlaceholder]} numberOfLines={1}>
+              {store ?? 'Choose a store'}
+            </Text>
+            <Ionicons name="chevron-expand-outline" size={16} color={colors.subtext} />
+          </Pressable>
+          {store === OTHER_STORE ? (
+            <TextInput
+              value={otherStore}
+              onChangeText={setOtherStore}
+              autoCapitalize="words"
+              placeholder="Store name"
+              placeholderTextColor={colors.subtext}
+              style={[styles.textInput, styles.otherStoreInput]}
+            />
+          ) : null}
           <Text style={styles.submitLabel}>Offer URL</Text>
           <TextInput
             value={website}
@@ -894,6 +934,16 @@ const SubmitCouponScreen = ({ navigation }: { navigation: any }) => {
           </Pressable>
         </View>
       </ScrollView>
+      <StorePickerWheel
+        visible={pickerOpen}
+        stores={storeList}
+        selected={store}
+        onSelect={(name) => {
+          setStore(name);
+          setPickerOpen(false);
+        }}
+        onClose={() => setPickerOpen(false)}
+      />
     </Screen>
   );
 };
@@ -978,6 +1028,10 @@ const styles = StyleSheet.create({
   listContent: {
     padding: 12,
     paddingBottom: 21,
+  },
+  headerPad: {
+    paddingHorizontal: 12,
+    paddingTop: 12,
   },
   fixedContent: {
     paddingHorizontal: 12,
@@ -1356,6 +1410,23 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: 14,
     paddingHorizontal: 9,
+  },
+  pickerField: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  pickerValue: {
+    flex: 1,
+    color: colors.text,
+    fontSize: 14,
+  },
+  pickerPlaceholder: {
+    color: colors.subtext,
+  },
+  otherStoreInput: {
+    marginTop: 8,
   },
   notesInput: {
     minHeight: 93,

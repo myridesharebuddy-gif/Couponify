@@ -257,7 +257,7 @@
       "lowe-s",
       "lowe-s.com",
       "lowes.com",
-      "lowe\u2019s",
+      "lowe’s",
       "www.lowes.com"
     ],
     "country": "US",
@@ -430,7 +430,7 @@
     "aliases": [
       "macys",
       "macysinc",
-      "macy\u2019s"
+      "macy’s"
     ],
     "country": "US",
     "popularityWeight": 83,
@@ -485,7 +485,7 @@
     "aliases": [
       "kohls",
       "kohlsstore",
-      "kohl\u2019s"
+      "kohl’s"
     ],
     "country": "US",
     "popularityWeight": 82,
@@ -863,7 +863,7 @@
       "bloomingdale-s",
       "bloomingdale-s.com",
       "bloomingdales.com",
-      "bloomingdale\u2019s",
+      "bloomingdale’s",
       "www.bloomingdales.com"
     ],
     "country": "US",
@@ -1320,7 +1320,7 @@
       "levi-s",
       "levi-s.com",
       "levi.com",
-      "levi\u2019s",
+      "levi’s",
       "www.levi.com"
     ],
     "country": "US",
@@ -2100,14 +2100,15 @@
   },
   {
     "id": "dominos",
-    "name": "Dominos",
+    "name": "Domino's",
     "website": "https://www.dominos.com",
     "domains": [
       "dominos.com"
     ],
     "aliases": [
       "dominos.com",
-      "www.dominos.com"
+      "www.dominos.com",
+      "dominos"
     ],
     "country": "US",
     "popularityWeight": 60,
@@ -2166,14 +2167,15 @@
   },
   {
     "id": "oreilly-auto-parts",
-    "name": "OReilly Auto Parts",
+    "name": "O'Reilly Auto Parts",
     "website": "https://www.oreillyauto.com",
     "domains": [
       "oreillyauto.com"
     ],
     "aliases": [
       "oreillyauto.com",
-      "www.oreillyauto.com"
+      "www.oreillyauto.com",
+      "oreilly auto parts"
     ],
     "country": "US",
     "popularityWeight": 60,
@@ -6157,14 +6159,14 @@
   },
   {
     "id": "est-e-lauder",
-    "name": "Est\u00e9e Lauder",
+    "name": "Estée Lauder",
     "domains": [
       "esteelauder.com"
     ],
     "aliases": [
       "est-e-lauder",
       "esteelauder.com",
-      "est\u00e9e lauder"
+      "estée lauder"
     ],
     "country": "US",
     "popularityWeight": 26,
@@ -6453,7 +6455,7 @@
   },
   {
     "id": "dick-s-sporting-goods",
-    "name": "Dick\u2019s Sporting Goods",
+    "name": "Dick’s Sporting Goods",
     "domains": [
       "dickssportinggoods.com"
     ],
@@ -6461,7 +6463,7 @@
       "dick's sporting goods",
       "dick-s-sporting-goods",
       "dickssportinggoods.com",
-      "dick\u2019s sporting goods"
+      "dick’s sporting goods"
     ],
     "country": "US",
     "popularityWeight": 20,
@@ -6712,6 +6714,25 @@
     "website": "https://www.ebay.com",
     "categories": [
       "Department & Marketplace"
+    ]
+  },
+  {
+    "id": "jcrew",
+    "name": "J.Crew",
+    "website": "https://www.jcrew.com",
+    "domains": [
+      "jcrew.com",
+      "factory.jcrew.com"
+    ],
+    "aliases": [
+      "jcrew",
+      "j crew",
+      "j.crew factory"
+    ],
+    "country": "US",
+    "popularityWeight": 60,
+    "categories": [
+      "Clothing"
     ]
   }
 ]

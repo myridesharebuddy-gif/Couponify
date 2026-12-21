@@ -2,12 +2,14 @@ import { Router } from 'express';
 import { z } from 'zod';
 import crypto from 'crypto';
 import { getDb } from '../db';
-import { resolveStoreFromDomain } from '../feed/storeRegistry';
+import { getAllStores, resolveStoreFromDomain } from '../feed/storeRegistry';
 import { canonicalizeUrl, extractDomain } from '../feed/utils';
 
 const router = Router();
 
 const submissionSchema = z.object({
+  // Store the person picked from the app's store wheel (or typed under "I don't see my store").
+  store: z.string().trim().min(1).max(80).optional(),
   website: z.string().url(),
   code: z.string().trim().min(4).max(64),
   notes: z.string().trim().min(5).max(500)
@@ -24,7 +26,12 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ error: 'A secure https offer URL is required.' });
   }
   const domain = extractDomain(canonical);
-  const store = resolveStoreFromDomain(domain);
+  const pickedName = parsed.data.store;
+  const picked = pickedName
+    ? getAllStores().find((entry) => entry.name.toLowerCase() === pickedName.toLowerCase()) ?? null
+    : null;
+  const store = picked ?? (pickedName ? null : resolveStoreFromDomain(domain));
+  const storeName = store?.name ?? pickedName ?? 'Unknown store';
   const now = new Date().toISOString();
   await db.run(
     `
@@ -34,9 +41,9 @@ router.post('/', async (req, res) => {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `,
     crypto.randomUUID(),
-    store?.name ?? 'Unknown store',
+    storeName,
     store?.id ?? 'unknown',
-    store?.name ?? 'Unknown store',
+    storeName,
     store?.domains[0] ?? canonical,
     parsed.data.notes,
     parsed.data.code,

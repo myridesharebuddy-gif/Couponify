@@ -20,6 +20,7 @@ export const fetchLiveCoupons = async (): Promise<Coupon[]> => {
 };
 
 export const submitCouponForReview = async (payload: {
+  store: string;
   website: string;
   code: string;
   notes: string;

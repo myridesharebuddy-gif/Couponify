@@ -1,0 +1,1510 @@
+[
+  {
+    "name": "1-800-Flowers",
+    "category": "Gifts & Flowers"
+  },
+  {
+    "name": "1800PetMeds",
+    "category": "Pets"
+  },
+  {
+    "name": "Abercrombie & Fitch",
+    "category": "Clothing"
+  },
+  {
+    "name": "Acme Markets",
+    "category": "Grocery"
+  },
+  {
+    "name": "Acme Tools",
+    "category": "Tools & Hardware"
+  },
+  {
+    "name": "Adidas",
+    "category": "Clothing"
+  },
+  {
+    "name": "Adorama",
+    "category": "Electronics"
+  },
+  {
+    "name": "Advance Auto Parts",
+    "category": "Auto"
+  },
+  {
+    "name": "Airbnb",
+    "category": "Travel"
+  },
+  {
+    "name": "Alaska Airlines",
+    "category": "Travel"
+  },
+  {
+    "name": "Albertsons",
+    "category": "Grocery"
+  },
+  {
+    "name": "Aldi",
+    "category": "Grocery"
+  },
+  {
+    "name": "ALDO",
+    "category": "Shoes"
+  },
+  {
+    "name": "AliExpress",
+    "category": "Department & Marketplace"
+  },
+  {
+    "name": "Allbirds",
+    "category": "Clothing"
+  },
+  {
+    "name": "AllModern",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Amazon",
+    "category": "Department & Marketplace"
+  },
+  {
+    "name": "American Airlines",
+    "category": "Travel"
+  },
+  {
+    "name": "American Eagle",
+    "category": "Clothing"
+  },
+  {
+    "name": "American Girl",
+    "category": "Toys"
+  },
+  {
+    "name": "Anker",
+    "category": "Electronics"
+  },
+  {
+    "name": "Anthropologie",
+    "category": "Clothing"
+  },
+  {
+    "name": "Apple",
+    "category": "Electronics"
+  },
+  {
+    "name": "Aritzia",
+    "category": "Clothing"
+  },
+  {
+    "name": "Article",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "As I Am",
+    "category": "Beauty"
+  },
+  {
+    "name": "Ashley Furniture",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "ASOS",
+    "category": "Clothing"
+  },
+  {
+    "name": "At Home",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Athleta",
+    "category": "Clothing"
+  },
+  {
+    "name": "AutoAnything",
+    "category": "Auto"
+  },
+  {
+    "name": "AutoZone",
+    "category": "Auto"
+  },
+  {
+    "name": "Baby Gap",
+    "category": "Baby & Kids"
+  },
+  {
+    "name": "Babylist",
+    "category": "Baby & Kids"
+  },
+  {
+    "name": "Backcountry",
+    "category": "Outdoors"
+  },
+  {
+    "name": "Banana Republic",
+    "category": "Clothing"
+  },
+  {
+    "name": "BarkBox",
+    "category": "Pets"
+  },
+  {
+    "name": "Barnes & Noble",
+    "category": "Books & Hobbies"
+  },
+  {
+    "name": "Bass Pro Shops",
+    "category": "Outdoors"
+  },
+  {
+    "name": "Bath & Body Works",
+    "category": "Beauty"
+  },
+  {
+    "name": "Beauty Bay",
+    "category": "Beauty"
+  },
+  {
+    "name": "Beautylish",
+    "category": "Beauty"
+  },
+  {
+    "name": "Bed Bath & Beyond",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Belk",
+    "category": "Clothing"
+  },
+  {
+    "name": "Best Buy",
+    "category": "Electronics"
+  },
+  {
+    "name": "BH Photo",
+    "category": "Electronics"
+  },
+  {
+    "name": "Big Lots",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Birkenstock",
+    "category": "Shoes"
+  },
+  {
+    "name": "BJs Wholesale Club",
+    "category": "Grocery"
+  },
+  {
+    "name": "Blick Art Materials",
+    "category": "Books & Hobbies"
+  },
+  {
+    "name": "Bloomingdale's",
+    "category": "Clothing"
+  },
+  {
+    "name": "Blue Apron",
+    "category": "Grocery"
+  },
+  {
+    "name": "Blue Nile",
+    "category": "Jewelry & Accessories"
+  },
+  {
+    "name": "Bob's Discount Furniture",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Boohoo",
+    "category": "Clothing"
+  },
+  {
+    "name": "Booking.com",
+    "category": "Travel"
+  },
+  {
+    "name": "Bose",
+    "category": "Electronics"
+  },
+  {
+    "name": "Bowflex",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Brooklinen",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Buckle",
+    "category": "Clothing"
+  },
+  {
+    "name": "Buffalo Wild Wings",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Build-A-Bear",
+    "category": "Toys"
+  },
+  {
+    "name": "Burt's Bees Baby",
+    "category": "Baby & Kids"
+  },
+  {
+    "name": "BuyBuy Baby",
+    "category": "Baby & Kids"
+  },
+  {
+    "name": "Cabelas",
+    "category": "Outdoors"
+  },
+  {
+    "name": "Calvin Klein",
+    "category": "Clothing"
+  },
+  {
+    "name": "Camille Rose",
+    "category": "Beauty"
+  },
+  {
+    "name": "Cantu",
+    "category": "Beauty"
+  },
+  {
+    "name": "Carol's Daughter",
+    "category": "Beauty"
+  },
+  {
+    "name": "CarParts.com",
+    "category": "Auto"
+  },
+  {
+    "name": "Carter's",
+    "category": "Baby & Kids"
+  },
+  {
+    "name": "Casper",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "CB2",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "CeraVe",
+    "category": "Beauty"
+  },
+  {
+    "name": "Cetaphil",
+    "category": "Beauty"
+  },
+  {
+    "name": "Charlotte Tilbury",
+    "category": "Beauty"
+  },
+  {
+    "name": "CheapOair",
+    "category": "Travel"
+  },
+  {
+    "name": "Cheesecake Factory",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Chewy",
+    "category": "Pets"
+  },
+  {
+    "name": "Chick fil A",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Chipotle",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Choice Hotels",
+    "category": "Travel"
+  },
+  {
+    "name": "Clarks",
+    "category": "Shoes"
+  },
+  {
+    "name": "Clinique",
+    "category": "Beauty"
+  },
+  {
+    "name": "Coach",
+    "category": "Clothing"
+  },
+  {
+    "name": "Coca-Cola Shop",
+    "category": "Gifts & Flowers"
+  },
+  {
+    "name": "ColourPop",
+    "category": "Beauty"
+  },
+  {
+    "name": "Columbia Sportswear",
+    "category": "Clothing"
+  },
+  {
+    "name": "Converse",
+    "category": "Shoes"
+  },
+  {
+    "name": "COSRX",
+    "category": "Beauty"
+  },
+  {
+    "name": "Costco",
+    "category": "Grocery"
+  },
+  {
+    "name": "Crate & Barrel",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Crocs",
+    "category": "Shoes"
+  },
+  {
+    "name": "Crutchfield",
+    "category": "Electronics"
+  },
+  {
+    "name": "CVS Pharmacy",
+    "category": "Health & Pharmacy"
+  },
+  {
+    "name": "Dell",
+    "category": "Electronics"
+  },
+  {
+    "name": "Delta Air Lines",
+    "category": "Travel"
+  },
+  {
+    "name": "Dermstore",
+    "category": "Beauty"
+  },
+  {
+    "name": "Design Essentials",
+    "category": "Beauty"
+  },
+  {
+    "name": "Dicks Sporting Goods",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Dick’s Sporting Goods",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Dillard's",
+    "category": "Clothing"
+  },
+  {
+    "name": "Discount Tire",
+    "category": "Auto"
+  },
+  {
+    "name": "Disney Store",
+    "category": "Toys"
+  },
+  {
+    "name": "DJI",
+    "category": "Electronics"
+  },
+  {
+    "name": "Domino's",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "DoorDash",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Dr Martens",
+    "category": "Shoes"
+  },
+  {
+    "name": "Drunk Elephant",
+    "category": "Beauty"
+  },
+  {
+    "name": "DSW",
+    "category": "Shoes"
+  },
+  {
+    "name": "Dunkin Donuts",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "eBay",
+    "category": "Department & Marketplace"
+  },
+  {
+    "name": "Eddie Bauer",
+    "category": "Outdoors"
+  },
+  {
+    "name": "Eden BodyWorks",
+    "category": "Beauty"
+  },
+  {
+    "name": "Edible Arrangements",
+    "category": "Gifts & Flowers"
+  },
+  {
+    "name": "Elf Cosmetics",
+    "category": "Beauty"
+  },
+  {
+    "name": "EntirelyPets",
+    "category": "Pets"
+  },
+  {
+    "name": "Estée Lauder",
+    "category": "Beauty"
+  },
+  {
+    "name": "Ethan Allen",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Etsy",
+    "category": "Department & Marketplace"
+  },
+  {
+    "name": "Everlane",
+    "category": "Clothing"
+  },
+  {
+    "name": "Expedia",
+    "category": "Travel"
+  },
+  {
+    "name": "Express",
+    "category": "Clothing"
+  },
+  {
+    "name": "Fabletics",
+    "category": "Clothing"
+  },
+  {
+    "name": "Factor",
+    "category": "Grocery"
+  },
+  {
+    "name": "Fairway Market",
+    "category": "Grocery"
+  },
+  {
+    "name": "Famous Footwear",
+    "category": "Shoes"
+  },
+  {
+    "name": "Fashion Nova",
+    "category": "Clothing"
+  },
+  {
+    "name": "Fastenal",
+    "category": "Tools & Hardware"
+  },
+  {
+    "name": "Fenty Beauty",
+    "category": "Beauty"
+  },
+  {
+    "name": "Finish Line",
+    "category": "Shoes"
+  },
+  {
+    "name": "Fisher-Price",
+    "category": "Toys"
+  },
+  {
+    "name": "Fitness Depot",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Food 4 Less",
+    "category": "Grocery"
+  },
+  {
+    "name": "Food Lion",
+    "category": "Grocery"
+  },
+  {
+    "name": "Foot Locker",
+    "category": "Shoes"
+  },
+  {
+    "name": "Fossil",
+    "category": "Jewelry & Accessories"
+  },
+  {
+    "name": "Free People",
+    "category": "Clothing"
+  },
+  {
+    "name": "Fresh Thyme Market",
+    "category": "Grocery"
+  },
+  {
+    "name": "GameStop",
+    "category": "Electronics"
+  },
+  {
+    "name": "Gap",
+    "category": "Clothing"
+  },
+  {
+    "name": "Garmin",
+    "category": "Electronics"
+  },
+  {
+    "name": "Giant Food",
+    "category": "Grocery"
+  },
+  {
+    "name": "Giggle",
+    "category": "Baby & Kids"
+  },
+  {
+    "name": "GlassesUSA",
+    "category": "Eyewear"
+  },
+  {
+    "name": "Glossier",
+    "category": "Beauty"
+  },
+  {
+    "name": "Glow Recipe",
+    "category": "Beauty"
+  },
+  {
+    "name": "GoodRx",
+    "category": "Health & Pharmacy"
+  },
+  {
+    "name": "GoPro",
+    "category": "Electronics"
+  },
+  {
+    "name": "Grainger",
+    "category": "Tools & Hardware"
+  },
+  {
+    "name": "Grubhub",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Gucci",
+    "category": "Clothing"
+  },
+  {
+    "name": "Gym Source",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Gymshark",
+    "category": "Clothing"
+  },
+  {
+    "name": "H&M",
+    "category": "Clothing"
+  },
+  {
+    "name": "Harbor Freight Tools",
+    "category": "Tools & Hardware"
+  },
+  {
+    "name": "Harris Teeter",
+    "category": "Grocery"
+  },
+  {
+    "name": "HealthWarehouse",
+    "category": "Health & Pharmacy"
+  },
+  {
+    "name": "HEB",
+    "category": "Grocery"
+  },
+  {
+    "name": "HelloFresh",
+    "category": "Grocery"
+  },
+  {
+    "name": "Hilton",
+    "category": "Travel"
+  },
+  {
+    "name": "Hoist Fitness",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "HOKA",
+    "category": "Shoes"
+  },
+  {
+    "name": "Hollister",
+    "category": "Clothing"
+  },
+  {
+    "name": "Home Chef",
+    "category": "Grocery"
+  },
+  {
+    "name": "Home Depot",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "HomeGoods",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Hotels.com",
+    "category": "Travel"
+  },
+  {
+    "name": "Hotwire",
+    "category": "Travel"
+  },
+  {
+    "name": "Houzz",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "HP",
+    "category": "Electronics"
+  },
+  {
+    "name": "Hy Vee",
+    "category": "Grocery"
+  },
+  {
+    "name": "Hyatt",
+    "category": "Travel"
+  },
+  {
+    "name": "IHG",
+    "category": "Travel"
+  },
+  {
+    "name": "IKEA",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Instacart",
+    "category": "Grocery"
+  },
+  {
+    "name": "J.Crew",
+    "category": "Clothing"
+  },
+  {
+    "name": "JBL",
+    "category": "Electronics"
+  },
+  {
+    "name": "JCPenney",
+    "category": "Clothing"
+  },
+  {
+    "name": "JetBlue",
+    "category": "Travel"
+  },
+  {
+    "name": "Jewel Osco",
+    "category": "Grocery"
+  },
+  {
+    "name": "Johnston & Murphy",
+    "category": "Shoes"
+  },
+  {
+    "name": "Jonathan Adler",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Joybird",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Kay Jewelers",
+    "category": "Jewelry & Accessories"
+  },
+  {
+    "name": "Kayak",
+    "category": "Travel"
+  },
+  {
+    "name": "Kendra Scott",
+    "category": "Jewelry & Accessories"
+  },
+  {
+    "name": "Kiehl's",
+    "category": "Beauty"
+  },
+  {
+    "name": "Kiehls",
+    "category": "Beauty"
+  },
+  {
+    "name": "King Soopers",
+    "category": "Grocery"
+  },
+  {
+    "name": "Kinky-Curly",
+    "category": "Beauty"
+  },
+  {
+    "name": "Kohl's",
+    "category": "Clothing"
+  },
+  {
+    "name": "Kroger",
+    "category": "Grocery"
+  },
+  {
+    "name": "L.L.Bean",
+    "category": "Outdoors"
+  },
+  {
+    "name": "La Roche-Posay",
+    "category": "Beauty"
+  },
+  {
+    "name": "Laneige",
+    "category": "Beauty"
+  },
+  {
+    "name": "LEGO",
+    "category": "Toys"
+  },
+  {
+    "name": "Lenovo",
+    "category": "Electronics"
+  },
+  {
+    "name": "Levi's",
+    "category": "Clothing"
+  },
+  {
+    "name": "LG",
+    "category": "Electronics"
+  },
+  {
+    "name": "Life Fitness",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Logitech",
+    "category": "Electronics"
+  },
+  {
+    "name": "Louis Vuitton",
+    "category": "Jewelry & Accessories"
+  },
+  {
+    "name": "Lowe's",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Lucky Supermarkets",
+    "category": "Grocery"
+  },
+  {
+    "name": "Lululemon",
+    "category": "Clothing"
+  },
+  {
+    "name": "Lush",
+    "category": "Beauty"
+  },
+  {
+    "name": "MAC Cosmetics",
+    "category": "Beauty"
+  },
+  {
+    "name": "Macy's",
+    "category": "Clothing"
+  },
+  {
+    "name": "Madewell",
+    "category": "Clothing"
+  },
+  {
+    "name": "Marriott",
+    "category": "Travel"
+  },
+  {
+    "name": "Marshalls",
+    "category": "Clothing"
+  },
+  {
+    "name": "Mattel Shop",
+    "category": "Toys"
+  },
+  {
+    "name": "McDonalds",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Meijer",
+    "category": "Grocery"
+  },
+  {
+    "name": "Menards",
+    "category": "Tools & Hardware"
+  },
+  {
+    "name": "Michaels",
+    "category": "Books & Hobbies"
+  },
+  {
+    "name": "Micro Center",
+    "category": "Electronics"
+  },
+  {
+    "name": "Microsoft",
+    "category": "Electronics"
+  },
+  {
+    "name": "Microsoft Store",
+    "category": "Electronics"
+  },
+  {
+    "name": "Mielle Organics",
+    "category": "Beauty"
+  },
+  {
+    "name": "Milk Makeup",
+    "category": "Beauty"
+  },
+  {
+    "name": "Moosejaw",
+    "category": "Outdoors"
+  },
+  {
+    "name": "Morphe",
+    "category": "Beauty"
+  },
+  {
+    "name": "Motherhood Maternity",
+    "category": "Baby & Kids"
+  },
+  {
+    "name": "MSC Industrial Supply",
+    "category": "Tools & Hardware"
+  },
+  {
+    "name": "Murad",
+    "category": "Beauty"
+  },
+  {
+    "name": "NAPA Auto Parts",
+    "category": "Auto"
+  },
+  {
+    "name": "Nectar",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Neiman Marcus",
+    "category": "Clothing"
+  },
+  {
+    "name": "Neutrogena",
+    "category": "Beauty"
+  },
+  {
+    "name": "New Balance",
+    "category": "Shoes"
+  },
+  {
+    "name": "Newegg",
+    "category": "Electronics"
+  },
+  {
+    "name": "Nike",
+    "category": "Clothing"
+  },
+  {
+    "name": "Nintendo",
+    "category": "Electronics"
+  },
+  {
+    "name": "Noodles & Company",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Nordstrom",
+    "category": "Clothing"
+  },
+  {
+    "name": "Northern Tool + Equipment",
+    "category": "Tools & Hardware"
+  },
+  {
+    "name": "O'Reilly Auto Parts",
+    "category": "Auto"
+  },
+  {
+    "name": "Office Depot",
+    "category": "Office"
+  },
+  {
+    "name": "OfficeMax",
+    "category": "Office"
+  },
+  {
+    "name": "Olay",
+    "category": "Beauty"
+  },
+  {
+    "name": "Old Navy",
+    "category": "Clothing"
+  },
+  {
+    "name": "Ollie",
+    "category": "Pets"
+  },
+  {
+    "name": "Only Natural Pet",
+    "category": "Pets"
+  },
+  {
+    "name": "Orbitz",
+    "category": "Travel"
+  },
+  {
+    "name": "Outback Steakhouse",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Outdoor Voices",
+    "category": "Outdoors"
+  },
+  {
+    "name": "Overstock",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "PacSun",
+    "category": "Clothing"
+  },
+  {
+    "name": "Panasonic",
+    "category": "Electronics"
+  },
+  {
+    "name": "Panda Express",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Pandora",
+    "category": "Jewelry & Accessories"
+  },
+  {
+    "name": "Panera Bread",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Papa Johns",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Paper Source",
+    "category": "Office"
+  },
+  {
+    "name": "Patagonia",
+    "category": "Clothing"
+  },
+  {
+    "name": "Patagonia Outlet",
+    "category": "Outdoors"
+  },
+  {
+    "name": "Pattern Beauty",
+    "category": "Beauty"
+  },
+  {
+    "name": "Paula's Choice",
+    "category": "Beauty"
+  },
+  {
+    "name": "Peloton",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Pep Boys",
+    "category": "Auto"
+  },
+  {
+    "name": "Perform Better",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Pet Supplies Plus",
+    "category": "Pets"
+  },
+  {
+    "name": "Petco",
+    "category": "Pets"
+  },
+  {
+    "name": "PetFlow",
+    "category": "Pets"
+  },
+  {
+    "name": "Petsense",
+    "category": "Pets"
+  },
+  {
+    "name": "PetSmart",
+    "category": "Pets"
+  },
+  {
+    "name": "Pizza Hut",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Pottery Barn",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Pottery Barn Kids",
+    "category": "Baby & Kids"
+  },
+  {
+    "name": "PrettyLittleThing",
+    "category": "Clothing"
+  },
+  {
+    "name": "Price Chopper",
+    "category": "Grocery"
+  },
+  {
+    "name": "Priceline",
+    "category": "Travel"
+  },
+  {
+    "name": "ProFlowers",
+    "category": "Gifts & Flowers"
+  },
+  {
+    "name": "Publix",
+    "category": "Grocery"
+  },
+  {
+    "name": "PUMA",
+    "category": "Shoes"
+  },
+  {
+    "name": "Purple",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Quill",
+    "category": "Office"
+  },
+  {
+    "name": "Raleys",
+    "category": "Grocery"
+  },
+  {
+    "name": "Ralph Lauren",
+    "category": "Clothing"
+  },
+  {
+    "name": "Razer",
+    "category": "Electronics"
+  },
+  {
+    "name": "Red Lobster",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Reformation",
+    "category": "Clothing"
+  },
+  {
+    "name": "REI",
+    "category": "Outdoors"
+  },
+  {
+    "name": "Restoration Hardware",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Revolve",
+    "category": "Clothing"
+  },
+  {
+    "name": "RockAuto",
+    "category": "Auto"
+  },
+  {
+    "name": "Rogue Fitness",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Room & Board",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Ross Dress for Less",
+    "category": "Clothing"
+  },
+  {
+    "name": "Saatva",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Safeway",
+    "category": "Grocery"
+  },
+  {
+    "name": "Saks Fifth Avenue",
+    "category": "Clothing"
+  },
+  {
+    "name": "Sally Beauty",
+    "category": "Beauty"
+  },
+  {
+    "name": "Sam's Club",
+    "category": "Grocery"
+  },
+  {
+    "name": "Sams Club",
+    "category": "Grocery"
+  },
+  {
+    "name": "Samsung",
+    "category": "Electronics"
+  },
+  {
+    "name": "Sears",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Sephora",
+    "category": "Beauty"
+  },
+  {
+    "name": "Serena & Lily",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Shake Shack",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Shaws",
+    "category": "Grocery"
+  },
+  {
+    "name": "SheaMoisture",
+    "category": "Beauty"
+  },
+  {
+    "name": "Shein",
+    "category": "Clothing"
+  },
+  {
+    "name": "Shoe Carnival",
+    "category": "Shoes"
+  },
+  {
+    "name": "Shutterfly",
+    "category": "Gifts & Flowers"
+  },
+  {
+    "name": "Skechers",
+    "category": "Shoes"
+  },
+  {
+    "name": "Snapfish",
+    "category": "Gifts & Flowers"
+  },
+  {
+    "name": "Soko Glam",
+    "category": "Beauty"
+  },
+  {
+    "name": "Sony",
+    "category": "Electronics"
+  },
+  {
+    "name": "Sony Official",
+    "category": "Electronics"
+  },
+  {
+    "name": "Southwest Airlines",
+    "category": "Travel"
+  },
+  {
+    "name": "Spartan Race Gear",
+    "category": "Sports & Fitness"
+  },
+  {
+    "name": "Sportsman's Warehouse",
+    "category": "Outdoors"
+  },
+  {
+    "name": "Sprouts Farmers Market",
+    "category": "Grocery"
+  },
+  {
+    "name": "Staples",
+    "category": "Office"
+  },
+  {
+    "name": "Starbucks",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Starbucks Online Store",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Steve Madden",
+    "category": "Shoes"
+  },
+  {
+    "name": "Stop & Shop",
+    "category": "Grocery"
+  },
+  {
+    "name": "Subway",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Summit Racing Equipment",
+    "category": "Auto"
+  },
+  {
+    "name": "Sunday Riley",
+    "category": "Beauty"
+  },
+  {
+    "name": "Taco Bell",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Target",
+    "category": "Department & Marketplace"
+  },
+  {
+    "name": "Tarte Cosmetics",
+    "category": "Beauty"
+  },
+  {
+    "name": "Tatcha",
+    "category": "Beauty"
+  },
+  {
+    "name": "TGIN",
+    "category": "Beauty"
+  },
+  {
+    "name": "The Body Shop",
+    "category": "Beauty"
+  },
+  {
+    "name": "The Container Store",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "The Doux",
+    "category": "Beauty"
+  },
+  {
+    "name": "The Farmers Dog",
+    "category": "Pets"
+  },
+  {
+    "name": "The Honest Company",
+    "category": "Baby & Kids"
+  },
+  {
+    "name": "The North Face",
+    "category": "Clothing"
+  },
+  {
+    "name": "The Ordinary",
+    "category": "Beauty"
+  },
+  {
+    "name": "ThriftBooks",
+    "category": "Books & Hobbies"
+  },
+  {
+    "name": "Thrive Market",
+    "category": "Grocery"
+  },
+  {
+    "name": "Timberland",
+    "category": "Shoes"
+  },
+  {
+    "name": "Tire Rack",
+    "category": "Auto"
+  },
+  {
+    "name": "TJ Maxx",
+    "category": "Clothing"
+  },
+  {
+    "name": "Tommy Hilfiger",
+    "category": "Clothing"
+  },
+  {
+    "name": "TOMS",
+    "category": "Shoes"
+  },
+  {
+    "name": "Toolbarn",
+    "category": "Tools & Hardware"
+  },
+  {
+    "name": "ToolNut",
+    "category": "Tools & Hardware"
+  },
+  {
+    "name": "Torrid",
+    "category": "Clothing"
+  },
+  {
+    "name": "Tractor Supply",
+    "category": "Pets"
+  },
+  {
+    "name": "Trader Joes",
+    "category": "Grocery"
+  },
+  {
+    "name": "Travelocity",
+    "category": "Travel"
+  },
+  {
+    "name": "Uber Eats",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "UGG",
+    "category": "Shoes"
+  },
+  {
+    "name": "Ulta Beauty",
+    "category": "Beauty"
+  },
+  {
+    "name": "Under Armour",
+    "category": "Clothing"
+  },
+  {
+    "name": "Uniqlo",
+    "category": "Clothing"
+  },
+  {
+    "name": "United Airlines",
+    "category": "Travel"
+  },
+  {
+    "name": "Urban Outfitters",
+    "category": "Clothing"
+  },
+  {
+    "name": "Vans",
+    "category": "Shoes"
+  },
+  {
+    "name": "Viking",
+    "category": "Office"
+  },
+  {
+    "name": "Vrbo",
+    "category": "Travel"
+  },
+  {
+    "name": "Walgreens",
+    "category": "Health & Pharmacy"
+  },
+  {
+    "name": "Walmart",
+    "category": "Department & Marketplace"
+  },
+  {
+    "name": "Warby Parker",
+    "category": "Eyewear"
+  },
+  {
+    "name": "Wayfair",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Wegmans",
+    "category": "Grocery"
+  },
+  {
+    "name": "West Elm",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Whole Foods Market",
+    "category": "Grocery"
+  },
+  {
+    "name": "Williams Sonoma",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "WinCo Foods",
+    "category": "Grocery"
+  },
+  {
+    "name": "Wingstop",
+    "category": "Food & Dining"
+  },
+  {
+    "name": "Wish",
+    "category": "Department & Marketplace"
+  },
+  {
+    "name": "World Market",
+    "category": "Home & Furniture"
+  },
+  {
+    "name": "Zales",
+    "category": "Jewelry & Accessories"
+  },
+  {
+    "name": "Zappos",
+    "category": "Shoes"
+  },
+  {
+    "name": "Zara",
+    "category": "Clothing"
+  },
+  {
+    "name": "Zazzle",
+    "category": "Gifts & Flowers"
+  },
+  {
+    "name": "Zenni Optical",
+    "category": "Eyewear"
+  },
+  {
+    "name": "Zoro",
+    "category": "Tools & Hardware"
+  }
+]
