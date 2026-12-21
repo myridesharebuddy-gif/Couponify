@@ -32,7 +32,6 @@ import storeList from './src/data/storeList.json';
 import type { Coupon } from './src/data/coupons';
 import {
   clearSavedCoupons,
-  getExpiredCouponIds,
   getSavedCouponIds,
   getUsedCouponIds,
   markCouponUsed,
@@ -61,7 +60,6 @@ type RootStackParamList = {
 type CouponStateContextValue = {
   savedCouponIds: string[];
   usedCouponIds: string[];
-  expiredCouponIds: string[];
   coupons: Coupon[];
   isLoadingCoupons: boolean;
   couponLoadError: string | null;
@@ -105,21 +103,15 @@ const useCouponState = () => {
 const CouponStateProvider = ({ children }: { children: React.ReactNode }) => {
   const [savedCouponIds, setSavedCouponIds] = useState<string[]>([]);
   const [usedCouponIds, setUsedCouponIds] = useState<string[]>([]);
-  const [expiredCouponIds, setExpiredCouponIds] = useState<string[]>([]);
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [isLoadingCoupons, setIsLoadingCoupons] = useState(true);
   const [couponLoadError, setCouponLoadError] = useState<string | null>(null);
 
   const refreshCouponState = useCallback(async () => {
-    const [savedIds, usedIds, expiredIds] = await Promise.all([
-      getSavedCouponIds(),
-      getUsedCouponIds(),
-      getExpiredCouponIds(),
-    ]);
+    const [savedIds, usedIds] = await Promise.all([getSavedCouponIds(), getUsedCouponIds()]);
 
     setSavedCouponIds(savedIds);
     setUsedCouponIds(usedIds);
-    setExpiredCouponIds(expiredIds);
   }, []);
 
   useEffect(() => {
@@ -163,7 +155,6 @@ const CouponStateProvider = ({ children }: { children: React.ReactNode }) => {
     () => ({
       savedCouponIds,
       usedCouponIds,
-      expiredCouponIds,
       coupons,
       isLoadingCoupons,
       couponLoadError,
@@ -177,7 +168,6 @@ const CouponStateProvider = ({ children }: { children: React.ReactNode }) => {
       clearSaved,
       couponLoadError,
       coupons,
-      expiredCouponIds,
       isLoadingCoupons,
       markUsed,
       refreshCouponState,
@@ -251,7 +241,7 @@ const CouponListView = ({
   data: Coupon[];
   navigation: { navigate: (screen: string, params: object) => void };
 }) => {
-  const { savedCouponIds, usedCouponIds, expiredCouponIds, toggleSaved } = useCouponState();
+  const { savedCouponIds, usedCouponIds, toggleSaved } = useCouponState();
 
   return (
     <FlatList
@@ -263,7 +253,7 @@ const CouponListView = ({
           coupon={item}
           isSaved={savedCouponIds.includes(item.id)}
           isUsed={usedCouponIds.includes(item.id)}
-          isExpired={isCouponExpired(item, expiredCouponIds)}
+          isExpired={isCouponExpired(item)}
           onToggleSaved={() => {
             toggleSaved(item.id).catch(() => Alert.alert('Save failed', 'Please try again.'));
           }}
@@ -316,7 +306,7 @@ const CouponFeedState = ({
 const HomeScreen = ({ navigation }: { navigation: any }) => {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const { savedCouponIds, expiredCouponIds, coupons, isLoadingCoupons, couponLoadError, refreshCoupons } = useCouponState();
+  const { savedCouponIds, coupons, isLoadingCoupons, couponLoadError, refreshCoupons } = useCouponState();
   const categories = useMemo(() => Array.from(new Set(coupons.map((coupon) => coupon.category))).sort(), [coupons]);
 
   const filteredCoupons = useMemo(
@@ -324,10 +314,8 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
       filterCoupons(coupons, {
         query,
         category: selectedCategory,
-        showExpired: false,
-        expiredCouponIds,
       }),
-    [coupons, expiredCouponIds, query, selectedCategory],
+    [coupons, query, selectedCategory],
   );
   const featuredCoupons = filteredCoupons.slice(0, 5);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -423,7 +411,7 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
           </>
         }
         renderItem={({ item }) => (
-          <CouponListCard coupon={item} navigation={navigation} expiredCouponIds={expiredCouponIds} />
+          <CouponListCard coupon={item} navigation={navigation} />
         )}
         ListEmptyComponent={
           <CouponFeedState
@@ -442,11 +430,9 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
 const CouponListCard = ({
   coupon,
   navigation,
-  expiredCouponIds,
 }: {
   coupon: Coupon;
   navigation: any;
-  expiredCouponIds: string[];
 }) => {
   const { savedCouponIds, usedCouponIds, toggleSaved } = useCouponState();
 
@@ -455,7 +441,7 @@ const CouponListCard = ({
       coupon={coupon}
       isSaved={savedCouponIds.includes(coupon.id)}
       isUsed={usedCouponIds.includes(coupon.id)}
-      isExpired={isCouponExpired(coupon, expiredCouponIds)}
+      isExpired={isCouponExpired(coupon)}
       onToggleSaved={() => {
         toggleSaved(coupon.id).catch(() => Alert.alert('Save failed', 'Please try again.'));
       }}
@@ -469,7 +455,7 @@ const CouponListScreen = ({ route, navigation }: { route: any; navigation: any }
   const [query, setQuery] = useState(params.query ?? '');
   const [onlineOnly, setOnlineOnly] = useState(Boolean(params.isOnline));
   const [inStoreOnly, setInStoreOnly] = useState(Boolean(params.isInStore));
-  const { expiredCouponIds, coupons } = useCouponState();
+  const { coupons } = useCouponState();
 
   const filteredCoupons = useMemo(
     () =>
@@ -479,10 +465,8 @@ const CouponListScreen = ({ route, navigation }: { route: any; navigation: any }
         storeName: params.storeName ?? null,
         isOnline: onlineOnly,
         isInStore: inStoreOnly,
-        showExpired: false,
-        expiredCouponIds,
       }),
-    [coupons, expiredCouponIds, inStoreOnly, onlineOnly, params.category, params.storeName, query],
+    [coupons, inStoreOnly, onlineOnly, params.category, params.storeName, query],
   );
 
   return (
@@ -515,7 +499,7 @@ const FilterButton = ({ label, active, onPress }: { label: string; active: boole
 );
 
 const CouponDetailScreen = ({ route, navigation }: { route: any; navigation: any }) => {
-  const { savedCouponIds, usedCouponIds, expiredCouponIds, toggleSaved, markUsed, coupons } = useCouponState();
+  const { savedCouponIds, usedCouponIds, toggleSaved, markUsed, coupons } = useCouponState();
   const coupon = coupons.find((item) => item.id === route.params?.couponId);
 
   if (!coupon) {
@@ -527,7 +511,7 @@ const CouponDetailScreen = ({ route, navigation }: { route: any; navigation: any
     );
   }
 
-  const isExpired = isCouponExpired(coupon, expiredCouponIds);
+  const isExpired = isCouponExpired(coupon);
   const isSaved = savedCouponIds.includes(coupon.id);
   const isUsed = usedCouponIds.includes(coupon.id);
   const hasCode = Boolean(coupon.code);
@@ -705,7 +689,7 @@ const StoresScreen = ({ navigation }: { navigation: any }) => {
 };
 
 const SavedCouponsScreen = ({ navigation }: { navigation: any }) => {
-  const { savedCouponIds, expiredCouponIds, clearSaved, coupons } = useCouponState();
+  const { savedCouponIds, clearSaved, coupons } = useCouponState();
   const savedCoupons = useMemo(
     () => coupons.filter((coupon) => savedCouponIds.includes(coupon.id)),
     [coupons, savedCouponIds],
@@ -739,33 +723,29 @@ const SavedCouponsScreen = ({ navigation }: { navigation: any }) => {
           ) : null
         }
       />
-      <CouponListView data={savedCoupons.filter((coupon) => !isCouponExpired(coupon, expiredCouponIds))} navigation={navigation} />
+      <CouponListView data={savedCoupons.filter((coupon) => !isCouponExpired(coupon))} navigation={navigation} />
     </Screen>
   );
 };
 
 const SettingsScreen = () => {
-  const { savedCouponIds, usedCouponIds, expiredCouponIds, clearSaved } = useCouponState();
+  const { savedCouponIds, clearSaved } = useCouponState();
 
-  // Future monetization can be added here with real affiliate disclosures or paid features.
-  // No paid features are implemented in this free version.
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.detailContent}>
-        <Header title="Settings" subtitle="Device-only coupon preferences." />
+        <Header title="Settings" />
         <View style={styles.settingsCard}>
-          <Text style={styles.settingsTitle}>Your coupon data</Text>
-          <Text style={styles.settingsBody}>
-            Saved, used, and expired coupon IDs are stored on this device with AsyncStorage.
-          </Text>
+          <Text style={styles.settingsTitle}>Your coupons</Text>
+          <Text style={styles.settingsBody}>Coupons you save stay on this phone. No account needed.</Text>
           <View style={styles.settingsStats}>
-            <Text style={styles.settingsStat}>{savedCouponIds.length} saved</Text>
-            <Text style={styles.settingsStat}>{usedCouponIds.length} used</Text>
-            <Text style={styles.settingsStat}>{expiredCouponIds.length} manually expired</Text>
+            <Text style={styles.settingsStat}>
+              {savedCouponIds.length} {savedCouponIds.length === 1 ? 'coupon' : 'coupons'} saved
+            </Text>
           </View>
           <Pressable
             onPress={() =>
-              Alert.alert('Clear saved coupons?', 'This removes saved coupons from this device.', [
+              Alert.alert('Clear saved coupons?', 'This removes saved coupons from this phone.', [
                 { text: 'Cancel', style: 'cancel' },
                 {
                   text: 'Clear',
@@ -783,10 +763,6 @@ const SettingsScreen = () => {
           </Pressable>
         </View>
         <InfoBlock title="Disclaimer" body={DISCLAIMER} />
-        <InfoBlock
-          title="Payments"
-          body="Couponify is free. There are no paid features in this version."
-        />
         <SettingsLink label="Privacy policy" page="privacy" icon="shield-checkmark-outline" />
         <SettingsLink label="Help and contact" page="support" icon="help-circle-outline" />
         <Text style={styles.versionText}>Couponify {Constants.expoConfig?.version ?? ''}</Text>

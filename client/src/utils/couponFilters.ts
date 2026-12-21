@@ -6,15 +6,9 @@ export type CouponFilters = {
   storeName?: string | null;
   isOnline?: boolean;
   isInStore?: boolean;
-  showExpired?: boolean;
-  expiredCouponIds?: string[];
 };
 
-export const isCouponExpired = (coupon: Coupon, expiredCouponIds: string[] = []) => {
-  if (expiredCouponIds.includes(coupon.id)) {
-    return true;
-  }
-
+export const isCouponExpired = (coupon: Coupon) => {
   if (!coupon.expirationDate) {
     return false;
   }
@@ -46,10 +40,9 @@ export const formatExpiration = (coupon: Coupon) => {
 
 export const filterCoupons = (couponList: Coupon[], filters: CouponFilters) => {
   const query = filters.query?.trim().toLowerCase();
-  const expiredIds = filters.expiredCouponIds ?? [];
 
   return couponList.filter((coupon) => {
-    if (!filters.showExpired && isCouponExpired(coupon, expiredIds)) {
+    if (isCouponExpired(coupon)) {
       return false;
     }
 
