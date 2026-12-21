@@ -23,6 +23,7 @@ import AnimatedSplashScreen from './src/screens/AnimatedSplashScreen';
 import { palette } from './src/theme/palette';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import CategoryChip from './src/components/CategoryChip';
+import { MusicProvider, MusicSettingsSection } from './src/music/SterlingBlueMusic';
 import CouponCard from './src/components/CouponCard';
 import EmptyState from './src/components/EmptyState';
 import SearchBar from './src/components/SearchBar';
@@ -762,6 +763,7 @@ const SettingsScreen = () => {
             <Text style={styles.secondaryButtonText}>Clear saved coupons</Text>
           </Pressable>
         </View>
+        <MusicSettingsSection />
         <InfoBlock title="Disclaimer" body={DISCLAIMER} />
         <SettingsLink label="Privacy policy" page="privacy" icon="shield-checkmark-outline" />
         <SettingsLink label="Help and contact" page="support" icon="help-circle-outline" />
@@ -966,7 +968,8 @@ const App = () => {
 
   return (
     <SafeAreaProvider>
-      {showStartupScreen ? <AnimatedSplashScreen onDone={finishStartupScreen} /> : null}
+      <MusicProvider>
+        {showStartupScreen ? <AnimatedSplashScreen onDone={finishStartupScreen} /> : null}
       {!showStartupScreen ? (
       <CouponStateProvider>
         <StatusBar style="light" />
@@ -980,6 +983,7 @@ const App = () => {
         </NavigationContainer>
       </CouponStateProvider>
       ) : null}
+      </MusicProvider>
     </SafeAreaProvider>
   );
 };
