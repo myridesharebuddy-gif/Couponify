@@ -16,6 +16,7 @@ import { seedStores } from './services/storeRepository';
 import { syncLegacyStoreMappings } from './services/couponRepository';
 import { startFeedWorker } from './feed/worker';
 import { rateLimit } from './middleware/rateLimit';
+import { seedStarterOffersIfEmpty } from './services/seedOffers';
 
 const app = express();
 
@@ -66,6 +67,7 @@ const PORT = Number(process.env.PORT || 4000);
 const start = async () => {
   await seedStores();
   await syncLegacyStoreMappings();
+  await seedStarterOffersIfEmpty();
   // The old Reddit/RSS scraper (services/providerManager) is intentionally not started.
   // Offers come from admin-approved imports, reviewed submissions, or licensed feeds only.
   startFeedWorker();
