@@ -22,8 +22,9 @@ const AnimatedSplashScreen = ({ onDone }: { onDone: () => void }) => {
     translateX.setValue(-screenWidthRef.current - logoDimension);
     const animation = Animated.timing(translateX, {
       toValue: screenWidthRef.current + logoDimension,
-      duration: 5000,
-      easing: Easing.linear,
+      // Sweeps in, drifts slowly through the centre, then sweeps out: one continuous curve, no jolts.
+      duration: 6000,
+      easing: Easing.bezier(0.2, 0.75, 0.8, 0.25),
       useNativeDriver: true
     });
     animation.start(() => {
