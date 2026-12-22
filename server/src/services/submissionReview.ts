@@ -85,3 +85,17 @@ export const rejectSubmission = async (id: string, reviewNote?: string) => {
     id,
   );
 };
+
+/** Portal approval: the owner reviews and completes the shared offer, then it is published like any other offer. */
+export const publishSubmission = async (id: string, saveOffer: () => Promise<unknown>, reviewNote?: string) => {
+  await getPendingSubmission(id);
+  const saved = await saveOffer();
+  const db = await getDb();
+  await db.run(
+    `UPDATE submissions SET status = 'approved', reviewedAt = ?, reviewNote = ? WHERE id = ?`,
+    new Date().toISOString(),
+    reviewNote?.trim() || 'Published from the admin portal',
+    id,
+  );
+  return saved;
+};

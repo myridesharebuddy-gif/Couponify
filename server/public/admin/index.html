@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16463D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Couponify Admin">
+  <link rel="apple-touch-icon" href="/admin/apple-touch-icon.png">
+  <link rel="manifest" href="/admin/manifest.webmanifest">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <title>Couponify Admin</title>
+</head>
+<body>
+  <section id="lock" class="lock" hidden>
+    <img src="/admin/icon-192.png" alt="" class="lock-logo">
+    <h1>Couponify Admin</h1>
+    <p class="muted" id="lock-note">Enter your passcode.</p>
+    <form id="login-form" autocomplete="off">
+      <input id="passcode" type="password" inputmode="text" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode" required>
+      <button type="submit" class="primary">Unlock</button>
+    </form>
+    <p class="error" id="login-error" role="alert"></p>
+  </section>
+
+  <section id="app" class="app" hidden>
+    <header class="top">
+      <h1 id="screen-title">Dashboard</h1>
+      <button id="logout" class="ghost small">Lock</button>
+    </header>
+    <main id="view" class="view" aria-live="polite"></main>
+    <nav class="tabs" aria-label="Sections">
+      <button data-tab="dashboard" class="active">Home</button>
+      <button data-tab="shared">Shared<span class="badge" id="badge-shared" hidden></span></button>
+      <button data-tab="offers">Offers</button>
+      <button data-tab="reported">Reported<span class="badge" id="badge-reported" hidden></span></button>
+      <button data-tab="add">Add</button>
+    </nav>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

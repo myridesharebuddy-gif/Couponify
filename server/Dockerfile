@@ -12,6 +12,7 @@ COPY config ./config
 # Only the seed files; the old scraped sqlite database is excluded by .dockerignore.
 COPY data ./data
 COPY tools ./tools
+COPY public ./public
 
 RUN npm run build && npm prune --omit=dev
 

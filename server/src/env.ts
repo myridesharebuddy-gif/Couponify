@@ -10,6 +10,7 @@ const {
   PROVIDER_REFRESH_MINUTES,
   STORE_SUGGESTION_ADMIN_KEY,
   ADMIN_API_TOKEN,
+  ADMIN_PASSWORD,
   AFFILIATE_FEEDS,
   INGEST_CRON
 } = process.env;
@@ -21,6 +22,8 @@ export const env = {
   adsEnabled: ADS_ENABLED === 'true',
   refreshMinutes: Number(PROVIDER_REFRESH_MINUTES ?? 10),
   adminApiToken: ADMIN_API_TOKEN ?? STORE_SUGGESTION_ADMIN_KEY ?? '',
+  // Passcode for the admin portal at /admin. Set it in Render; the portal stays locked until it is set.
+  adminPassword: (ADMIN_PASSWORD ?? '').trim(),
   ingestCron: INGEST_CRON ?? '0 */6 * * *'
 };
 

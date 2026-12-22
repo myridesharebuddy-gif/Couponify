@@ -9,6 +9,8 @@ import storeSuggestionsRouter from './routes/storeSuggestions';
 import storesRouter from './routes/stores';
 import submissionsRouter from './routes/submissions';
 import adminRouter from './routes/admin';
+import adminSessionRouter from './routes/adminSession';
+import path from 'path';
 import meRouter from './routes/me';
 import legalRouter from './routes/legal';
 import { env } from './env';
@@ -53,7 +55,24 @@ app.use('/api/ingest', ingestRouter);
 app.use('/api/sources', sourcesRouter);
 app.use('/api/store-suggestions', storeSuggestionsRouter);
 app.use('/api/stores', storesRouter);
+app.use('/api/admin/session', adminSessionRouter);
 app.use('/api/admin', adminRouter);
+
+// Admin portal: a private web page, added to the owner's Home Screen. Never cached, never framed.
+app.use(
+  '/admin',
+  (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'"
+    );
+    next();
+  },
+  express.static(path.resolve(__dirname, '../public/admin'), { index: 'index.html', redirect: true })
+);
 app.use('/api/me', meRouter);
 
 app.use('/', legalRouter);

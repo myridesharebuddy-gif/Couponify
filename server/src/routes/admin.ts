@@ -3,8 +3,16 @@ import { z } from 'zod';
 import { requireAdmin } from '../auth/admin';
 import { runFeedCycle } from '../feed/worker';
 import { getAdminStats } from '../services/adminStats';
-import { approveSubmission, listSubmissions, rejectSubmission } from '../services/submissionReview';
-import { importCuratedCoupons, listCouponsForAdmin, setCouponStatus } from '../services/curatedCoupons';
+import { approveSubmission, listSubmissions, publishSubmission, rejectSubmission } from '../services/submissionReview';
+import {
+  getAdminOverview,
+  getCouponForAdmin,
+  importCuratedCoupons,
+  listCouponsForAdmin,
+  setCouponStatus,
+  updateCuratedCoupon,
+  upsertCuratedCoupon
+} from '../services/curatedCoupons';
 
 const router = Router();
 
@@ -107,6 +115,54 @@ router.post('/coupons/:id/restore', async (req, res) => {
     res.json({ ok: true });
   } catch (error) {
     res.status(404).json({ error: error instanceof Error ? error.message : 'Coupon not found' });
+  }
+});
+
+router.get('/overview', async (req, res) => {
+  if (!requireAdmin(req, res)) return;
+  res.json(await getAdminOverview());
+});
+
+const errorText = (error: unknown) => {
+  if (error && typeof error === 'object' && 'issues' in error) {
+    const issues = (error as { issues: Array<{ path: Array<string | number>; message: string }> }).issues;
+    return issues.map((issue) => (issue.path.length ? `${issue.path.join('.')}: ${issue.message}` : issue.message)).join('; ');
+  }
+  return error instanceof Error ? error.message : 'Unable to save coupon';
+};
+
+router.post('/coupons', async (req, res) => {
+  if (!requireAdmin(req, res)) return;
+  try {
+    res.json(await upsertCuratedCoupon(req.body ?? {}));
+  } catch (error) {
+    res.status(400).json({ error: errorText(error) });
+  }
+});
+
+router.get('/coupons/:id', async (req, res) => {
+  if (!requireAdmin(req, res)) return;
+  const coupon = await getCouponForAdmin(req.params.id);
+  if (!coupon) return res.status(404).json({ error: 'Coupon not found' });
+  res.json(coupon);
+});
+
+router.put('/coupons/:id', async (req, res) => {
+  if (!requireAdmin(req, res)) return;
+  try {
+    res.json(await updateCuratedCoupon(req.params.id, req.body ?? {}));
+  } catch (error) {
+    const message = errorText(error);
+    res.status(message === 'Coupon not found' ? 404 : 400).json({ error: message });
+  }
+});
+
+router.post('/submissions/:id/publish', async (req, res) => {
+  if (!requireAdmin(req, res)) return;
+  try {
+    res.json(await publishSubmission(req.params.id, () => upsertCuratedCoupon(req.body ?? {})));
+  } catch (error) {
+    res.status(400).json({ error: errorText(error) });
   }
 });
 

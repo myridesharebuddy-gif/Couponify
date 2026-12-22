@@ -165,11 +165,11 @@ export const listCouponsForAdmin = async (status?: string) => {
   const db = await getDb();
   const rows = status
     ? await db.all<any[]>(
-        'SELECT id, store, code, title, category, expiresAt, status, reportCount, verifiedCount, source FROM normalized_coupons WHERE status = ? ORDER BY updatedAt DESC LIMIT 500',
+        'SELECT id, store, code, title, discountText, category, expiresAt, status, reportCount, verifiedCount, source FROM normalized_coupons WHERE status = ? ORDER BY updatedAt DESC LIMIT 500',
         status
       )
     : await db.all<any[]>(
-        "SELECT id, store, code, title, category, expiresAt, status, reportCount, verifiedCount, source FROM normalized_coupons WHERE source = 'curated' OR status IN ('active','community_verified','reported') ORDER BY updatedAt DESC LIMIT 500"
+        "SELECT id, store, code, title, discountText, category, expiresAt, status, reportCount, verifiedCount, source FROM normalized_coupons WHERE source = 'curated' OR status IN ('active','community_verified','reported') ORDER BY updatedAt DESC LIMIT 500"
       );
   return rows;
 };
@@ -185,4 +185,95 @@ export const setCouponStatus = async (id: string, status: 'removed' | 'active') 
     await db.run('UPDATE normalized_coupons SET reportCount = 0 WHERE id = ?', id);
     await db.run("DELETE FROM deal_feedback WHERE dealId = ? AND kind = 'report'", id);
   }
+};
+
+export type AdminCouponDetail = {
+  id: string;
+  store: string;
+  code: string;
+  title: string;
+  discount: string;
+  details: string;
+  url: string;
+  expires: string;
+  category: string;
+  online: boolean;
+  in_store: boolean;
+  status: string;
+  reportCount: number;
+  verifiedCount: number;
+  source: string;
+};
+
+// The expiry is stored as the end of the day in US Pacific time; show it back as that calendar date.
+const toDateOnly = (iso: string | null) => {
+  if (!iso) return '';
+  const date = new Date(new Date(iso).getTime() - 8 * 60 * 60 * 1000);
+  return date.toISOString().slice(0, 10);
+};
+
+export const getCouponForAdmin = async (id: string): Promise<AdminCouponDetail | null> => {
+  const db = await getDb();
+  const row = await db.get<Record<string, any>>(
+    `SELECT id, store, code, title, deal, discountText, terms, sourceUrl, canonicalUrl, expiresAt, category,
+            isOnline, isInStore, status, reportCount, verifiedCount, source
+     FROM normalized_coupons WHERE id = ?`,
+    id
+  );
+  if (!row) return null;
+  return {
+    id: row.id,
+    store: row.store,
+    code: row.code ?? '',
+    title: row.title ?? '',
+    discount: row.discountText ?? '',
+    details: row.terms || (row.deal !== row.title ? row.deal : '') || '',
+    url: row.sourceUrl || row.canonicalUrl || '',
+    expires: toDateOnly(row.expiresAt),
+    category: row.category ?? '',
+    online: row.isOnline !== 0,
+    in_store: row.isInStore === 1,
+    status: row.status,
+    reportCount: row.reportCount ?? 0,
+    verifiedCount: row.verifiedCount ?? 0,
+    source: row.source ?? ''
+  };
+};
+
+/** Saves an edited offer. A changed store, code or title makes a new offer id, so the old copy is retired. */
+export const updateCuratedCoupon = async (id: string, raw: unknown) => {
+  const existing = await getCouponForAdmin(id);
+  if (!existing) {
+    throw new Error('Coupon not found');
+  }
+  const saved = await upsertCuratedCoupon(raw);
+  if (saved.id !== id) {
+    await setCouponStatus(id, 'removed');
+  }
+  return saved;
+};
+
+export const getAdminOverview = async () => {
+  const db = await getDb();
+  const now = new Date();
+  const soon = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000).toISOString();
+  const count = async (sql: string, ...params: unknown[]) => (await db.get<{ n: number }>(sql, ...params))?.n ?? 0;
+  return {
+    liveOffers: await count(
+      "SELECT COUNT(*) AS n FROM normalized_coupons WHERE status IN ('active','community_verified') AND verified = 1 AND (expiresAt IS NULL OR expiresAt > ?)",
+      now.toISOString()
+    ),
+    stores: await count(
+      "SELECT COUNT(DISTINCT storeId) AS n FROM normalized_coupons WHERE status IN ('active','community_verified') AND verified = 1 AND (expiresAt IS NULL OR expiresAt > ?)",
+      now.toISOString()
+    ),
+    pendingSubmissions: await count("SELECT COUNT(*) AS n FROM submissions WHERE status = 'pending'"),
+    reported: await count("SELECT COUNT(*) AS n FROM normalized_coupons WHERE status = 'reported'"),
+    expiringSoon: await count(
+      "SELECT COUNT(*) AS n FROM normalized_coupons WHERE status IN ('active','community_verified') AND expiresAt IS NOT NULL AND expiresAt > ? AND expiresAt <= ?",
+      now.toISOString(),
+      soon
+    ),
+    removed: await count("SELECT COUNT(*) AS n FROM normalized_coupons WHERE status = 'removed'")
+  };
 };

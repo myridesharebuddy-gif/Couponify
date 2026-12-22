@@ -14,6 +14,9 @@ services:
         value: /data/couponify.sqlite
       - key: ADMIN_API_TOKEN
         generateValue: true
+      # Passcode for the admin portal at /admin. Enter it yourself in the Render dashboard.
+      - key: ADMIN_PASSWORD
+        sync: false
       - key: INGEST_CRON
         value: '0 */6 * * *'
       - key: SUPPORT_EMAIL
