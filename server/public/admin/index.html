@@ -20,7 +20,7 @@
     <h1>Couponify Admin</h1>
     <p class="muted" id="lock-note">Enter your passcode.</p>
     <form id="login-form" autocomplete="off">
-      <input id="passcode" type="password" inputmode="text" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode" required>
+      <input id="passcode" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode" required>
       <button type="submit" class="primary">Unlock</button>
     </form>
     <p class="error" id="login-error" role="alert"></p>
